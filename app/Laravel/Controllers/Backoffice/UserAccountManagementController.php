@@ -17,9 +17,6 @@ class UserAccountManagementController extends Controller
     public function index(PageRequest $request)
     {
         $this->data['records'] = User::paginate(10);
-        $this->data['deleted_records'] = User::onlyTrashed()
-            ->orderByDesc('deleted_at')
-            ->paginate(10, ['*'], 'deleted_page');
 
         return view('backoffice.user-account-management.index', $this->data);
     }
@@ -111,6 +108,15 @@ class UserAccountManagementController extends Controller
 
         session()->flash('notification-status', "success");
         session()->flash('notification-msg', "User account successfully restored.");
-        return redirect()->route('backoffice.user_account_management.index');
+        return redirect()->route('backoffice.user_account_management.archive');
+    }
+
+    public function archive(PageRequest $request)
+    {
+        $this->data['records'] = User::onlyTrashed()
+            ->orderByDesc('deleted_at')
+            ->paginate(10);
+
+        return view('backoffice.user-account-management.archive', $this->data);
     }
 }
