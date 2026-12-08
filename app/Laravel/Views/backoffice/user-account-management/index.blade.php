@@ -28,14 +28,14 @@
                     <span>Create User</span>
                 </a>
 
-                <a href="#" class="btn btn-warning d-inline-flex align-items-center gap-2">
-                    <i class="bi bi-archive"></i>
+                <a href="{{ route('backoffice.user_account_management.archive') }}"
+                    class="btn btn-warning d-inline-flex align-items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                        class="bi bi-archive" viewBox="0 0 16 16">
+                        <path
+                            d="M0 2a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1v7.5a2.5 2.5 0 0 1-2.5 2.5h-9A2.5 2.5 0 0 1 1 12.5V5a1 1 0 0 1-1-1zm2 3v7.5A1.5 1.5 0 0 0 3.5 14h9a1.5 1.5 0 0 0 1.5-1.5V5zm13-3H1v2h14zM5 7.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5" />
+                    </svg>
                     <span>Archive</span>
-                    @if(isset($deleted_records))
-                        <span class="badge bg-warning-subtle text-warning border border-warning-subtle">
-                            {{ $deleted_records->total() }}
-                        </span>
-                    @endif
                 </a>
             </div>
         </div>
@@ -185,94 +185,6 @@
                 </div>
             @endif
         </div>
-
-        <div class="card border-0 shadow-sm mt-4">
-            <div
-                class="card-header bg-white py-3 border-bottom d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2">
-                <div>
-                    <h4 class="h5 mb-1 fw-bold text-dark">Deleted User Accounts</h4>
-                    <p class="text-muted small mb-0">Restore portal user accounts that were soft-deleted.</p>
-                </div>
-                <span class="badge rounded-pill bg-secondary-subtle text-secondary border border-secondary-subtle">
-                    {{ $deleted_records->total() }} {{ Str::plural('User', $deleted_records->total()) }}
-                </span>
-            </div>
-
-            <div class="card-body p-0 d-none d-xl-block">
-                <div class="table-responsive">
-                    <table class="table table-hover align-middle mb-0">
-                        <thead class="table-light text-uppercase small text-muted">
-                            <tr>
-                                <th scope="col" class="ps-4" style="width: 60px;">#</th>
-                                <th scope="col">User</th>
-                                <th scope="col">Email Address</th>
-                                <th scope="col">Deleted At</th>
-                                <th scope="col" class="text-end pe-4">Action</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @forelse ($deleted_records as $index => $record)
-                                <tr>
-                                    <td class="ps-4 text-muted small">
-                                        {{ ($deleted_records->currentPage() - 1) * $deleted_records->perPage() + $index + 1 }}
-                                    </td>
-                                    <td class="fw-semibold text-dark">{{ $record->name }}</td>
-                                    <td class="text-secondary">{{ $record->email }}</td>
-                                    <td class="text-secondary small">
-                                        {{ $record->deleted_at ? $record->deleted_at->format('M d, Y h:i A') : 'N/A' }}
-                                    </td>
-                                    <td class="text-end pe-4">
-                                        <form action="" method="POST" class="d-inline restore-form"
-                                            data-name="{{ $record->name }}">
-                                            @csrf
-                                            @method('PATCH')
-
-                                            <input type="hidden" name="id" value="{{ $record->id }}">
-                                            <button type="submit" class="btn btn-sm btn-outline-success">Restore</button>
-                                        </form>
-                                    </td>
-                                </tr>
-                            @empty
-                                <tr>
-                                    <td colspan="5" class="text-center py-5 text-muted">
-                                        No deleted user accounts.
-                                    </td>
-                                </tr>
-                            @endforelse
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-
-            <div class="list-group list-group-flush d-xl-none">
-                @forelse ($deleted_records as $record)
-                    <div class="list-group-item py-3">
-                        <div class="fw-bold text-dark text-break">{{ $record->name }}</div>
-                        <div class="text-muted small text-break">{{ $record->email }}</div>
-                        <div class="text-secondary small mt-1">
-                            Deleted {{ $record->deleted_at ? $record->deleted_at->format('M d, Y h:i A') : 'N/A' }}
-                        </div>
-                        <form action="" method="POST" class="restore-form mt-2" data-name="{{ $record->name }}">
-                            @csrf
-                            @method('PATCH')
-
-                            <input type="hidden" name="id" value="{{ $record->id }}">
-                            <button type="submit" class="btn btn-sm btn-outline-success w-100">Restore Account</button>
-                        </form>
-                    </div>
-                @empty
-                    <div class="list-group-item text-center py-4 text-muted">
-                        No deleted user accounts.
-                    </div>
-                @endforelse
-            </div>
-
-            @if ($deleted_records->hasPages())
-                <div class="card-footer bg-white py-3">
-                    {{ $deleted_records->links('pagination::bootstrap-5') }}
-                </div>
-            @endif
-        </div>
     </div>
 @endsection
 
@@ -328,26 +240,6 @@
                 });
             });
 
-            document.querySelectorAll('.restore-form').forEach(form => {
-                form.addEventListener('submit', function(event) {
-                    event.preventDefault();
-                    const accountName = this.dataset.name || 'this user account';
-
-                    Swal.fire({
-                        title: 'Restore account?',
-                        text: `Restore ${accountName}?`,
-                        icon: 'question',
-                        showCancelButton: true,
-                        confirmButtonColor: '#198754',
-                        cancelButtonColor: '#6c757d',
-                        confirmButtonText: 'Yes, restore'
-                    }).then((result) => {
-                        if (result.isConfirmed) {
-                            this.submit();
-                        }
-                    });
-                });
-            });
         });
     </script>
 @endsection
