@@ -19,7 +19,7 @@
 
         <div class="card-body mb-4 ">
             <div class="row g-2 align-items-center justify-content-between">
-                <div class="col-9">
+                <div class="col-12 col-sm-9">
                     <div class="input-group input-group-sm">
                         <span class="input-group-text bg-light border-end-0 text-muted">
                             <svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
@@ -33,7 +33,7 @@
                     </div>
                 </div>
 
-                <form class="col-6 col-lg-3" method="GET">
+                <form class="col-12 col-sm-3" method="GET">
                     <select class="form-select" name="status" onchange="this.form.submit()">
                         <option value="">All Status</option>
                         <option value="active" @selected($active_filter === 'active')>Active</option>

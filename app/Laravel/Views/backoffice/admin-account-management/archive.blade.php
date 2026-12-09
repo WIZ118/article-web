@@ -99,7 +99,6 @@
                         </div>
                         <form action="" method="POST" class="restore-form mt-2" data-name="{{ $record->name }}">
                             @csrf
-                            @method('PATCH')
 
                             <input type="hidden" name="id" value="{{ $record->id }}">
                             <button type="submit" class="btn btn-sm btn-outline-success w-100">Restore Account</button>
