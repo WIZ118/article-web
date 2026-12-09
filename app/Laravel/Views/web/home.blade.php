@@ -63,7 +63,7 @@
             </div>
 
             <div class="row g-4 mt-2">
-                @foreach ($articles as $article)
+                @foreach ($articles as $article) 
                     <div class="col-12 col-sm-6 col-lg-3" data-home-article-card
                         data-featured="{{ !empty($article['is_featured']) ? 'true' : 'false' }}">
                         <div class="card h-100 text-start shadow-sm border-0">
