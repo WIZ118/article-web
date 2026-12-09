@@ -28,15 +28,13 @@
                         <div class="input-group input-group-sm">
                             <span class="input-group-text bg-light border-end-0 text-muted">
                                 <svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
-                                    <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0" />
+                                    <path
+                                        d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0" />
                                 </svg>
                             </span>
 
-                            <input type="text"
-                                id="articleTableSearch"
-                                class="form-control border-start-0 px-3"
-                                placeholder="Filter by article title..."
-                                aria-label="Filter archived articles">
+                            <input type="text" id="articleTableSearch" class="form-control border-start-0 px-3"
+                                placeholder="Filter by article title..." aria-label="Filter archived articles">
                         </div>
                     </div>
 
@@ -68,8 +66,7 @@
 
                         <tbody>
                             @forelse ($articles as $index => $article)
-                                <tr class="searchable-article"
-                                    data-search="{{ strtolower($article->name) }}">
+                                <tr class="searchable-article" data-search="{{ strtolower($article->name) }}">
 
                                     {{-- Number --}}
                                     <td class="ps-4 text-muted small">
@@ -93,15 +90,10 @@
 
                                     {{-- Action --}}
                                     <td class="text-end pe-4">
-                                        <form action="{{ route('portal.articles.restore', $article->id) }}"
-                                            method="POST"
-                                            class="d-inline restore-form"
-                                            data-name="{{ $article->name }}">
-
+                                        <form method="POST" class="d-inline restore-form" data-name="{{ $article->name }}">
                                             @csrf
-
-                                            <button type="submit"
-                                                class="btn btn-sm btn-outline-success">
+                                            <input type="hidden" name="id" value="{{ $article->id }}">
+                                            <button type="submit" class="btn btn-sm btn-outline-success">
                                                 Restore
                                             </button>
                                         </form>
@@ -143,15 +135,10 @@
                             {{ $article->deleted_at ? $article->deleted_at->format('M d, Y h:i A') : 'N/A' }}
                         </div>
 
-                        <form action="{{ route('portal.articles.restore', $article->id) }}"
-                            method="POST"
-                            class="restore-form mt-2"
-                            data-name="{{ $article->name }}">
-
+                        <form method="POST" class="restore-form mt-2" data-name="{{ $article->name }}">
                             @csrf
-
-                            <button type="submit"
-                                class="btn btn-sm btn-outline-success w-100">
+                            <input type="hidden" name="id" value="{{ $article->id }}">
+                            <button type="submit" class="btn btn-sm btn-outline-success w-100">
                                 Restore Article
                             </button>
                         </form>
@@ -175,7 +162,7 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
     <script>
-        document.addEventListener('DOMContentLoaded', function () {
+        document.addEventListener('DOMContentLoaded', function() {
 
             // Search Articles
             const searchInput = document.getElementById('articleTableSearch');
@@ -185,7 +172,7 @@
             const mobileRows = document.querySelectorAll('.searchable-mobile-article');
 
             if (searchInput) {
-                searchInput.addEventListener('input', function () {
+                searchInput.addEventListener('input', function() {
 
                     const query = this.value.trim().toLowerCase();
                     let visible = 0;
@@ -213,7 +200,7 @@
             // Restore Confirmation
             document.querySelectorAll('.restore-form').forEach(form => {
 
-                form.addEventListener('submit', function (event) {
+                form.addEventListener('submit', function(event) {
 
                     event.preventDefault();
 

@@ -11,5 +11,5 @@ Route::group([
     Route::post('/', ['uses' => 'ArticleController@store']);
     Route::patch('/', ['uses' => 'ArticleController@update']);
     Route::delete('/', ['uses' => 'ArticleController@destroy']);
-    Route::post('restore/{id}', ['as' => 'restore', 'uses' => 'ArticleController@restore']);
+    Route::post('deleted', ['uses' => 'ArticleController@restore']);
 });

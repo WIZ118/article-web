@@ -21,11 +21,8 @@ class ArticleController extends Controller
         $this->data['articles'] = Article::where('user_id', $user_id)
             ->orderByDesc('updated_at')
             ->paginate(15);
-        $this->data['deleted_articles_count'] = Article::onlyTrashed()
-            ->where('user_id', $user_id)
-            ->count();
 
-        return view('portal.articles', $this->data);
+        return view('portal.articles.index', $this->data);
     }
 
     public function deleted(PageRequest $request)
@@ -36,7 +33,7 @@ class ArticleController extends Controller
             ->orderByDesc('deleted_at')
             ->get();
 
-        return view('portal.articles_deleted', $this->data);
+        return view('portal.articles.deleted', $this->data);
     }
 
     public function store(ArticleStoreRequest $request)
@@ -118,9 +115,10 @@ class ArticleController extends Controller
 
         return redirect()->route('portal.articles.index');
     }
-    
-    public function restore(PageRequest $request, $id)
+
+    public function restore(PageRequest $request)
     {
+        $id = $request->input('id');
         DB::beginTransaction();
 
         try {
