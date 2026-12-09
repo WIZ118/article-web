@@ -29,7 +29,7 @@
                 <div class="card-body p-4">
                     <div class="mb-3">
                         <label for="new-name" class="form-label fw-semibold">Title</label>
-                        <input id="new-name" name="name" value="{{ old('name') }}" required maxlength="255"
+                        <input id="new-name" name="name" value="{{ old('name') }}" maxlength="255"
                             class="form-control @error('name') is-invalid @enderror">
                         @error('name')
                             <div class="invalid-feedback">{{ $message }}</div>
@@ -42,11 +42,11 @@
                         @error('description')
                             <div class="invalid-feedback d-block">{{ $message }}</div>
                         @enderror
-                        <div id="new-description-error" class="invalid-feedback">Article content is required.</div>
+                        <div id="new-description-error" class="invalid-feedback">Article content is .</div>
                     </div>
                     <div class="mb-3">
                         <label for="new-image" class="form-label fw-semibold">Image</label>
-                        <input id="new-image" type="file" name="image" accept=".jpg,.jpeg,.png" required
+                        <input id="new-image" type="file" name="image" accept=".jpg,.jpeg,.png"
                             class="form-control @error('image') is-invalid @enderror">
                         @error('image')
                             <div class="invalid-feedback">{{ $message }}</div>
@@ -91,7 +91,7 @@
                                 <div class="mb-3">
                                     <label for="name-{{ $article->id }}" class="form-label fw-semibold">Title</label>
                                     <input id="name-{{ $article->id }}" name="name"
-                                        value="{{ old('name', $article->name) }}" required maxlength="255"
+                                        value="{{ old('name', $article->name) }}" maxlength="255"
                                         class="form-control @error('name') is-invalid @enderror">
                                     @error('name')
                                         <div class="invalid-feedback">{{ $message }}</div>
@@ -229,28 +229,28 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script>
         document.querySelectorAll('.delete-form').forEach(form => {
-                form.addEventListener('submit', function(event) {
+            form.addEventListener('submit', function(event) {
 
-                    event.preventDefault();
+                event.preventDefault();
 
-                    const articleName = this.dataset.name || 'this article';
+                const articleName = this.dataset.name || 'this article';
 
-                    Swal.fire({
-                        title: 'Delete article?',
-                        text: `Do you want to delete "${articleName}"?`,
-                        icon: 'question',
-                        showCancelButton: true,
-                        confirmButtonColor: '#d33',
-                        cancelButtonColor: '#6c757d',
-                        confirmButtonText: 'Yes, delete'
-                    }).then((result) => {
+                Swal.fire({
+                    title: 'Delete article?',
+                    text: `Do you want to delete "${articleName}"?`,
+                    icon: 'question',
+                    showCancelButton: true,
+                    confirmButtonColor: '#d33',
+                    cancelButtonColor: '#6c757d',
+                    confirmButtonText: 'Yes, delete'
+                }).then((result) => {
 
-                        if (result.isConfirmed) {
-                            this.submit();
-                        }
+                    if (result.isConfirmed) {
+                        this.submit();
+                    }
 
-                    });
                 });
             });
+        });
     </script>
 @endsection

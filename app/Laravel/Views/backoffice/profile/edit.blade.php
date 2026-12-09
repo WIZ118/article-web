@@ -38,7 +38,7 @@
                                 <div class="mb-3">
                                     <label for="name" class="form-label fw-semibold">Full Name</label>
                                     <input type="text" class="form-control" id="name" name="name"
-                                        value="{{ old('name', $record->name) }}" required>
+                                        value="{{ old('name', $record->name) }}">
                                     @if ($errors->first('name'))
                                         <small class="text-danger">{{ $errors->first('name') }}</small>
                                     @endif
@@ -46,7 +46,7 @@
                                 <div class="mb-3">
                                     <label for="email" class="form-label fw-semibold">Email Address</label>
                                     <input type="email" class="form-control" id="email" name="email"
-                                        value="{{ old('email', $record->email) }}" required>
+                                        value="{{ old('email', $record->email) }}">
                                     @if ($errors->first('email'))
                                         <small class="text-danger">{{ $errors->first('email') }}</small>
                                     @endif
