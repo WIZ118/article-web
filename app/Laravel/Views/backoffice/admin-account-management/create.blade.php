@@ -32,9 +32,10 @@
                                     Full Name
                                 </label>
                                 <input type="text" class="form-control @error('name') is-invalid @enderror"
-                                    id="name" name="name" maxlength="255" value="{{ old('name') }}" placeholder="Enter full name">
+                                    id="name" name="name" maxlength="255" value="{{ old('name') }}"
+                                    placeholder="Enter full name">
                                 @error('name')
-                                       <div class="invalid-feedback">{{ $message }}</div>
+                                    <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
                             </div>
 
@@ -43,7 +44,8 @@
                                     Email Address
                                 </label>
                                 <input type="email" class="form-control @error('email') is-invalid @enderror"
-                                    id="email" name="email" maxlength="255" value="{{ old('email') }}" placeholder="name@example.com">
+                                    id="email" name="email" maxlength="255" value="{{ old('email') }}"
+                                    placeholder="name@example.com">
                                 @error('email')
                                     <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
@@ -54,7 +56,8 @@
                                     Password
                                 </label>
                                 <input type="password" class="form-control @error('password') is-invalid @enderror"
-                                    id="password" name="password" maxlength="255" placeholder="Create a password (min. 8 characters)">
+                                    id="password" name="password" maxlength="255"
+                                    placeholder="Create a password (min. 8 characters)">
                                 @error('password')
                                     <div id="password-error" class="invalid-feedback d-block">{{ $message }}</div>
                                 @enderror
@@ -67,7 +70,8 @@
                                 </label>
                                 <input type="password"
                                     class="form-control @error('password_confirmation') is-invalid @enderror"
-                                    id="password_confirmation" name="password_confirmation" maxlength="255" placeholder="Re-enter password">
+                                    id="password_confirmation" name="password_confirmation" maxlength="255"
+                                    placeholder="Re-enter password">
                                 @error('password_confirmation')
                                     <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
@@ -77,11 +81,39 @@
                         <div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top">
                             <a href="{{ route('backoffice.admin_account_management.index') }}"
                                 class="btn btn-outline-danger">Cancel</a>
-                            <button type="submit" class="btn btn-primary">Create Admin</button>
+                            <button type="submit" class="btn btn-primary submit-btn">Create Admin</button>
                         </div>
                     </div>
                 </form>
             </div>
         </div>
     </main>
+@endsection
+
+@section('page-scripts')
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const submitBtn = document.querySelector('.submit-btn');
+            const form = submitBtn.closest('form');
+
+            form.addEventListener('submit', function(event) {
+                event.preventDefault();
+
+                Swal.fire({
+                    title: 'Are you sure?',
+                    text: "Are you sure you want to create this admin account?",
+                    icon: 'question',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Yes, create admin!'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        form.submit();
+                    }
+                });
+            });
+        });
+    </script>
 @endsection
