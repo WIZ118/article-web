@@ -56,7 +56,7 @@
                                 <input type="password" class="form-control @error('password') is-invalid @enderror"
                                     id="password" name="password" maxlength="255" placeholder="Create a password (min. 8 characters)">
                                 @error('password')
-                                    <div class="invalid-feedback">{{ $message }}</div>
+                                    <div id="password-error" class="invalid-feedback d-block">{{ $message }}</div>
                                 @enderror
                             </div>
 
