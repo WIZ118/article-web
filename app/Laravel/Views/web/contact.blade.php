@@ -80,7 +80,7 @@
                                 </div>
 
                                 <div class="d-flex justify-content-end gap-2">
-                                    <a href="{{ route('web.about') }}" class="btn btn-outline-secondary">
+                                    <a href="{{ route('web.about') }}" class="btn btn-outline-danger">
                                         Cancel
                                     </a>
                                     <button type="submit" class="btn submit-btn btn-primary px-4">

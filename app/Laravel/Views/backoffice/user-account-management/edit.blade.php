@@ -71,7 +71,7 @@
                     <div
                         class="card-footer bg-white py-3 px-4 border-top d-flex flex-column flex-sm-row justify-content-end gap-2">
                         <a href="{{ route('backoffice.user_account_management.index') }}"
-                            class="btn btn-outline-secondary">Cancel</a>
+                            class="btn btn-outline-danger">Cancel</a>
                         <button type="submit"
                             class="btn submit-btn btn-primary d-inline-flex align-items-center justify-content-center gap-2 px-4">
                             <svg width="15" height="15" fill="currentColor" viewBox="0 0 16 16">

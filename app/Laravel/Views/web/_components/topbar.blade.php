@@ -90,7 +90,7 @@
                                                         icon: 'question',
                                                         showCancelButton: true,
                                                         confirmButtonColor: '#3085d6',
-                                                        cancelButtonColor: '#6c757d',
+                                                        cancelButtonColor: '#dc3545',
                                                         confirmButtonText: 'Yes, sign out!'
                                                     }).then((result) => {
                                                         if (result.isConfirmed) {

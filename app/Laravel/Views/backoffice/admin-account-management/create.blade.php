@@ -76,7 +76,7 @@
 
                         <div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top">
                             <a href="{{ route('backoffice.admin_account_management.index') }}"
-                                class="btn btn-outline-secondary">Cancel</a>
+                                class="btn btn-outline-danger">Cancel</a>
                             <button type="submit" class="btn btn-primary">Create Admin</button>
                         </div>
                     </div>

@@ -78,7 +78,7 @@
                         </div>
                         <div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top">
                             <a href="{{ route('portal.profile.index') }}"
-                                class="btn submit-btn btn-outline-secondary">Cancel</a>
+                                class="btn submit-btn btn-outline-danger">Cancel</a>
                             <button type="submit" class="btn btn-primary">Save Changes</button>
                         </div>
                     </form>

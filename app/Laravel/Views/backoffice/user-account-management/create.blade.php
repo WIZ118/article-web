@@ -78,7 +78,7 @@
 
                         <div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top">
                             <a href="{{ route('backoffice.user_account_management.index') }}"
-                                class="btn btn-outline-secondary">
+                                class="btn btn-outline-danger">
                                 Cancel
                             </a>
                             <button type="submit"
@@ -114,7 +114,7 @@
                     text: "Are you sure you want to create this user account?",
                     icon: 'question',
                     showCancelButton: true,
-                    confirmButtonColor: '#198754',
+                    confirmButtonColor: '#3085d6',
                     cancelButtonColor: '#d33',
                     confirmButtonText: 'Yes, create user!'
                 }).then((result) => {

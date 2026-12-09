@@ -160,8 +160,8 @@
                         text: `Restore the message from ${senderName}?`,
                         icon: 'question',
                         showCancelButton: true,
-                        confirmButtonColor: '#198754',
-                        cancelButtonColor: '#6c757d',
+                        confirmButtonColor: '#3085d6',
+                        cancelButtonColor: '#dc3545',
                         confirmButtonText: 'Yes, restore'
                     }).then((result) => {
                         if (result.isConfirmed) {

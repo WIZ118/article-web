@@ -125,7 +125,7 @@
 
                 <div
                     class="card-footer bg-white py-3 px-4 border-top d-flex flex-column flex-sm-row justify-content-end gap-2">
-                    <a href="{{ route('backoffice.dashboard') }}" class="btn btn-outline-secondary">Cancel</a>
+                    <a href="{{ route('backoffice.dashboard') }}" class="btn btn-outline-danger">Cancel</a>
                     <button type="submit"
                         class="btn submit-btn btn-primary d-inline-flex align-items-center justify-content-center gap-2 px-4">
                         <span>Save Changes</span>

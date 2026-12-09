@@ -152,8 +152,8 @@
                         text: `Do you want to delete the message from ${senderName}?`,
                         icon: 'warning',
                         showCancelButton: true,
-                        confirmButtonColor: '#d33',
-                        cancelButtonColor: '#6c757d',
+                        confirmButtonColor: '#3085d6',
+                        cancelButtonColor: '#dc3545',
                         confirmButtonText: 'Yes, delete!'
                     }).then((result) => {
                         if (result.isConfirmed) {
