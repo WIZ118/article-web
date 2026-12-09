@@ -67,7 +67,7 @@
                     <div class="col-12 col-sm-6 col-lg-3" data-home-article-card
                         data-featured="{{ !empty($article['is_featured']) ? 'true' : 'false' }}">
                         <div class="card h-100 text-start shadow-sm border-0">
-                            <a href="{{ route('web.article', $article['route_id'] ?? $article['id']) }}"
+                            <a href="{{ route('web.article', $article['id']) }}"
                                 class="ratio ratio-4x3 bg-light overflow-hidden rounded-top">
                                 <img src="{{ $article['image'] }}" class="w-100 h-100 object-fit-cover"
                                     alt="{{ $article['title'] }}">
@@ -81,7 +81,7 @@
                                 <p class="card-text text-secondary small mb-3 flex-grow-1">
                                     {{ Str::limit($article['summary'], 110) }}
                                 </p>
-                                <a href="{{ route('web.article', $article['route_id'] ?? $article['id']) }}"
+                                <a href="{{ route('web.article', $article['id']) }}"
                                     class="btn btn-sm btn-outline-primary w-100 mt-auto">
                                     Read Article
                                 </a>

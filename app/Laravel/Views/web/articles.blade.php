@@ -32,7 +32,7 @@
                 @forelse ($articles as $article)
                     <div class="col-12 col-sm-6 col-lg-4">
                         <div class="card content-card h-100 text-start overflow-hidden">
-                            <a href="{{ route('web.article', $article['route_id'] ?? $article['id']) }}"
+                            <a href="{{ route('web.article', $article['id']) }}"
                                 class="ratio ratio-4x3 bg-light overflow-hidden rounded-top">
                                 <img src="{{ asset($article['image']) }}" alt="{{ $article['title'] }}">
                             </a>
@@ -52,8 +52,7 @@
                                 <p class="card-text text-secondary small mb-4 flex-grow-1">
                                     {{ Str::limit($article['summary'], 125) }}
                                 </p>
-                                <a href="{{ route('web.article', $article['route_id'] ?? $article['id']) }}"
-                                    class="btn btn-primary w-100 mt-auto">
+                                <a href="{{ route('web.article', $article['id']) }}" class="btn btn-primary w-100 mt-auto">
                                     Go to article
                                 </a>
                             </div>
