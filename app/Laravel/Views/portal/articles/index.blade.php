@@ -66,7 +66,7 @@
             @php
                 $failedUpdate = $errors->updateArticle->any()
                     && filter_var(old('id'), FILTER_VALIDATE_INT) === (int) $article->id;
-                $editErrors = $failedUpdate ? $errors->updateArticle : new \Illuminate\Support\MessageBag;
+                $edit_errors = $failedUpdate ? $errors->updateArticle : new \Illuminate\Support\MessageBag;
             @endphp
             <div class="card shadow-sm border-0 mb-3">
                 <form action="" method="POST" enctype="multipart/form-data">
@@ -97,18 +97,18 @@
                                     <label for="name-{{ $article->id }}" class="form-label fw-semibold">Title</label>
                                     <input id="name-{{ $article->id }}" name="name"
                                         value="{{ $failedUpdate ? old('name') : $article->name }}" maxlength="255"
-                                        class="form-control @if ($editErrors->has('name')) is-invalid @endif">
-                                    @if ($editErrors->has('name'))
-                                        <div class=\"invalid-feedback\">{{ $editErrors->first('name') }}</div>
+                                        class="form-control @if ($edit_errors->has('name')) is-invalid @endif">
+                                    @if ($edit_errors->has('name'))
+                                        <div class="invalid-feedback">{{ $edit_errors->first('name') }}</div>
                                     @endif
                                 </div>
                                 <div class="mb-3">
                                     <label for="description-{{ $article->id }}" class="form-label fw-semibold">Article
                                         content</label>
                                     <textarea id="description-{{ $article->id }}" name="description" rows="5"
-                                        class="form-control article-editor @if ($editErrors->has('description')) is-invalid @endif">{{ $failedUpdate ? old('description') : $article->description }}</textarea>
-                                    @if ($editErrors->has('description'))
-                                        <div class=\"invalid-feedback d-block\">{{ $editErrors->first('description') }}</div>
+                                        class="form-control article-editor @if ($edit_errors->has('description')) is-invalid @endif">{{ $failedUpdate ? old('description') : $article->description }}</textarea>
+                                    @if ($edit_errors->has('description'))
+                                        <div class="invalid-feedback d-block">{{ $edit_errors->first('description') }}</div>
                                     @endif
                                     <div id="description-{{ $article->id }}-error" class="small text-danger mt-1 d-none">Article content is required.</div>
                                 </div>
@@ -117,9 +117,9 @@
                                         (optional)
                                     </label>
                                     <input id="image-{{ $article->id }}" type="file" name="image"
-                                        accept=".jpg,.jpeg,.png" class="form-control @if ($editErrors->has('image')) is-invalid @endif">
-                                    @if ($editErrors->has('image'))
-                                        <div class=\"invalid-feedback\">{{ $editErrors->first('image') }}</div>
+                                        accept=".jpg,.jpeg,.png" class="form-control @if ($edit_errors->has('image')) is-invalid @endif">
+                                    @if ($edit_errors->has('image'))
+                                        <div class="invalid-feedback">{{ $edit_errors->first('image') }}</div>
                                     @endif
                                 </div>
                                 <button type="submit" class="btn btn-primary btn-sm">Save Changes</button>
