@@ -106,19 +106,19 @@
 
 @section('page-scripts')
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
+        document.addEventListener('DOMContentLoaded', function () {
             const filterLinks = Array.from(document.querySelectorAll('[data-home-article-filter]'));
 
             if (!filterLinks.length) {
                 return;
             }
 
-            const activeLink = filterLinks.find(function(link) {
+            const activeLink = filterLinks.find(function (link) {
                 return link.getAttribute('aria-current') === 'true';
             });
 
             if (activeLink) {
-                filterLinks.forEach(function(link) {
+                filterLinks.forEach(function (link) {
                     const active = link === activeLink;
                     link.classList.toggle('btn-primary', active);
                     link.classList.toggle('btn-outline-primary', !active);
