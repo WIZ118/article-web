@@ -56,7 +56,7 @@
                 @if (request()->routeIs('web.articles'))
                     <form action="" class="d-flex mb-0" role="search" method="GET">
                         <input class="form-control form-control-sm me-2" style="min-width: 170px;" type="search"
-                            name="search" value="{{ request('search') }}" placeholder="Search" aria-label="Search" />
+                            name="search" maxlength="255" value="{{ mb_substr((string) request('search'), 0, 255) }}" placeholder="Search" aria-label="Search" />
                         <button class="btn btn-outline-success btn-sm" type="submit">Search</button>
                     </form>
                 @endif

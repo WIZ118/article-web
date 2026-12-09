@@ -89,7 +89,7 @@ class MainController extends Controller
     {
         $this->data['page_title'] = 'Articles Page';
 
-        $search = trim((string) $request->query('search', ''));
+        $search = mb_substr(trim((string) $request->query('search', '')), 0, 255);
         $filter = strtolower(trim((string) $request->query('filter', 'all')));
         $filter = in_array($filter, ['all', 'featured', 'recent'], true) ? $filter : 'all';
 

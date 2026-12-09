@@ -34,7 +34,7 @@
                                             class="form-label fw-semibold text-secondary small text-uppercase">Name</label>
                                         <input type="text"
                                             class="form-control bg-white border-secondary border-opacity-25 @error('name') is-invalid @enderror"
-                                            id="name" name="name" placeholder="Enter your name here"
+                                            id="name" name="name" maxlength="255" placeholder="Enter your name here"
                                             value="{{ old('name') }}">
                                         @error('name')
                                             <div class="invalid-feedback">{{ $message }}</div>
@@ -46,7 +46,7 @@
                                             class="form-label fw-semibold text-secondary small text-uppercase">Email</label>
                                         <input type="email"
                                             class="form-control bg-white border-secondary border-opacity-25 @error('email') is-invalid @enderror"
-                                            id="email" name="email" placeholder="Enter email here"
+                                            id="email" name="email" maxlength="255" placeholder="Enter email here"
                                             value="{{ old('email') }}">
                                         @error('email')
                                             <div class="invalid-feedback">{{ $message }}</div>
@@ -60,7 +60,7 @@
                                         (Optional)</label>
                                     <input type="text"
                                         class="form-control bg-white border-secondary border-opacity-25 @error('subject') is-invalid @enderror"
-                                        id="subject" name="subject" placeholder="Enter subject"
+                                        id="subject" name="subject" maxlength="255" placeholder="Enter subject"
                                         value="{{ old('subject') }}">
                                     @error('subject')
                                         <div class="invalid-feedback">{{ $message }}</div>
@@ -72,7 +72,7 @@
                                         class="form-label fw-semibold text-secondary small text-uppercase">Message</label>
                                     <textarea
                                         class="form-control bg-white border-secondary border-opacity-25 @error('content') is-invalid @enderror"
-                                        id="content" name="content" rows="6"
+                                        id="content" name="content" maxlength="5000" rows="6"
                                         placeholder="Write your message here...">{{ old('content') }}</textarea>
                                     @error('content')
                                         <div class="invalid-feedback">{{ $message }}</div>

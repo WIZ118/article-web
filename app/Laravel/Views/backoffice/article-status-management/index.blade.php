@@ -28,7 +28,7 @@
                             </svg>
                         </span>
 
-                        <input type="text" id="articleSearch" class="form-control border-start-0 px-3"
+                        <input maxlength="255" type="text" id="articleSearch" class="form-control border-start-0 px-3"
                             placeholder="Filter by article title or author..." aria-label="Filter articles">
                     </div>
                 </div>

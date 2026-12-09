@@ -37,7 +37,7 @@
                     </div>
                     <div class="mb-3">
                         <label for="new-description" class="form-label fw-semibold">Article content</label>
-                        <textarea id="new-description" name="description" rows="5"
+                        <textarea id="new-description" name="description" maxlength="10000" rows="5"
                             class="form-control article-editor @error('description', 'createArticle') is-invalid @enderror">{{ $errors->createArticle->any() ? old('description') : '' }}</textarea>
                         @error('description', 'createArticle')
                             <div class="invalid-feedback d-block">{{ $message }}</div>
@@ -105,7 +105,7 @@
                                 <div class="mb-3">
                                     <label for="description-{{ $article->id }}" class="form-label fw-semibold">Article
                                         content</label>
-                                    <textarea id="description-{{ $article->id }}" name="description" rows="5"
+                                    <textarea id="description-{{ $article->id }}" name="description" maxlength="10000" rows="5"
                                         class="form-control article-editor @if ($edit_errors->has('description')) is-invalid @endif">{{ $failedUpdate ? old('description') : $article->description }}</textarea>
                                     @if ($edit_errors->has('description'))
                                         <div class="invalid-feedback d-block">{{ $edit_errors->first('description') }}</div>
@@ -154,6 +154,7 @@
 
 @section('page-scripts')
     <script src="{{ asset('assets/libs/ckeditor5/build/ckeditor.js') }}"></script>
+    <script src="{{ asset('assets/js/rich-text-limit.js') }}"></script>
     <script>
         const articleEditorToolbar = [
             'heading', '|',
@@ -206,6 +207,7 @@
                 toolbar: articleEditorToolbar,
                 heading: articleEditorHeading
             }).then(editor => {
+                const syncLength = bindRichTextLimit(editor, textarea);
                 const syncArticleContent = () => {
                     textarea.value = editor.getData();
 
@@ -217,6 +219,11 @@
 
                 editor.model.document.on('change:data', syncArticleContent);
                 form.addEventListener('submit', event => {
+                    if (!syncLength()) {
+                        event.preventDefault();
+                        return;
+                    }
+
                     syncArticleContent();
                     submitAttempted = true;
 

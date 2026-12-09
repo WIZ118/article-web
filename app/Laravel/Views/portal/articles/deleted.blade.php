@@ -33,7 +33,7 @@
                                 </svg>
                             </span>
 
-                            <input type="text" id="articleTableSearch" class="form-control border-start-0 px-3"
+                            <input maxlength="255" type="text" id="articleTableSearch" class="form-control border-start-0 px-3"
                                 placeholder="Filter by article title..." aria-label="Filter archived articles">
                         </div>
                     </div>

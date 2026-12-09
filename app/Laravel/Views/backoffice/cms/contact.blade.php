@@ -35,7 +35,7 @@
                             Page Title / Heading
                         </label>
                         <input type="text" class="form-control @error('title') is-invalid @enderror" id="title"
-                            name="title" placeholder="Welcome to Rtcl"
+                            name="title" maxlength="255" placeholder="Welcome to Rtcl"
                             value="{{ old('title', $record->title ?? 'Welcome to Rtcl') }}">
                         @if ($errors->first('title'))
                             <div class="text-danger small mt-1">{{ $errors->first('title') }}</div>
@@ -47,7 +47,7 @@
                             Page Content
                         </label>
                         <div id="editor">
-                            <textarea class="form-control editor" id="content" name="content">{{ old('content', $record->content ?? '') }}</textarea>
+                            <textarea class="form-control editor" id="content" name="content" maxlength="50000">{{ old('content', $record->content ?? '') }}</textarea>
                         </div>
                         @if ($errors->first('content'))
                             <div class="text-danger small mt-1">{{ $errors->first('content') }}</div>
@@ -60,7 +60,7 @@
                             Section Label
                         </label>
                         <input type="text" class="form-control @error('section_label') is-invalid @enderror"
-                            id="section_label" name="section_label"
+                            id="section_label" name="section_label" maxlength="100"
                             value="{{ old('section_label', $record->section_label ?? 'Get In Touch') }}">
                         @error('section_label')
                             <div class="invalid-feedback">{{ $message }}</div>
@@ -72,7 +72,7 @@
                                 Contact Email
                             </label>
                             <input type="email" class="form-control @error('email') is-invalid @enderror" id="email"
-                                name="email" value="{{ old('email', $record->email ?? 'contact@rtcl.example.com') }}">
+                                name="email" maxlength="255" value="{{ old('email', $record->email ?? 'contact@rtcl.example.com') }}">
                             @error('email')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
@@ -82,7 +82,7 @@
                                 Phone Number
                             </label>
                             <input type="text" class="form-control @error('phone') is-invalid @enderror" id="phone"
-                                name="phone" value="{{ old('phone', $record->phone ?? '+63 900 000 0000') }}">
+                                name="phone" maxlength="50" value="{{ old('phone', $record->phone ?? '+63 900 000 0000') }}">
                             @error('phone')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
@@ -93,7 +93,7 @@
                             Office Location
                         </label>
                         <input type="text" class="form-control @error('office') is-invalid @enderror" id="office"
-                            name="office" value="{{ old('office', $record->office ?? 'Olongapo City') }}">
+                            name="office" maxlength="255" value="{{ old('office', $record->office ?? 'Olongapo City') }}">
                         @error('office')
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
@@ -106,7 +106,7 @@
                                 Support Label
                             </label>
                             <input type="text" class="form-control @error('support_badge') is-invalid @enderror"
-                                id="support_badge" name="support_badge"
+                                id="support_badge" name="support_badge" maxlength="100"
                                 value="{{ old('support_badge', $record->support_badge ?? 'Support Hours') }}">
                             @error('support_badge')
                                 <div class="invalid-feedback">{{ $message }}</div>
@@ -117,7 +117,7 @@
                                 Support Hours Heading
                             </label>
                             <input type="text" class="form-control @error('support_title') is-invalid @enderror"
-                                id="support_title" name="support_title"
+                                id="support_title" name="support_title" maxlength="120"
                                 value="{{ old('support_title', $record->support_title ?? 'Monday to Friday') }}">
                             @error('support_title')
                                 <div class="invalid-feedback">{{ $message }}</div>
@@ -129,7 +129,7 @@
                             Support Hours Details
                         </label>
                         <textarea class="form-control editor @error('support_content') is-invalid @enderror" id="support_content"
-                            name="support_content" rows="3">{{ old('support_content', $record->support_content ?? '8:00 AM to 5:00 PM (PHT). Inquiries submitted outside office hours are answered the next business day.') }}</textarea>
+                            name="support_content" maxlength="5000" rows="3">{{ old('support_content', $record->support_content ?? '8:00 AM to 5:00 PM (PHT). Inquiries submitted outside office hours are answered the next business day.') }}</textarea>
                         @error('support_content')
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
@@ -151,6 +151,7 @@
 
 @section('page-scripts')
     <script src="{{ asset('assets/libs/ckeditor5/build/ckeditor.js') }}"></script>
+    <script src="{{ asset('assets/js/rich-text-limit.js') }}"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script>
         const editorTextareas = Array.from(document.querySelectorAll('textarea.editor'));
@@ -188,7 +189,7 @@
                     }
                 ]
             }
-        }));
+        }).then(editor => bindRichTextLimit(editor, textarea)));
         const editorsReady = Promise.all(editorPromises);
         editorsReady.catch(error => console.error(error));
 
@@ -210,11 +211,11 @@
                 }).then(async result => {
                     if (result.isConfirmed) {
                         try {
-                            const editors = await editorsReady;
-                            editors.forEach((editor, index) => {
-                                editorTextareas[index].value = editor.getData();
-                            });
-                            form.submit();
+                            const syncEditors = await editorsReady;
+                            const valid = syncEditors.map(syncEditor => syncEditor()).every(Boolean);
+                            if (valid) {
+                                form.submit();
+                            }
                         } catch (error) {
                             console.error(error);
                             Swal.fire({
