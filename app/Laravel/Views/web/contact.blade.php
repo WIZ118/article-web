@@ -148,7 +148,7 @@
                     </div>
 
                     <div class="card flex-fill shadow-sm border border-secondary border-opacity-10 bg-white bg-opacity-75">
-                        <div class="card-body p-4 d-flex flex-column justify-content-center">
+                        <div class="card-body p-4 d-flex flex-column">
                             <span
                                 class="badge bg-success-subtle text-success border border-success-subtle align-self-start mb-3">
                                 {{ $contact?->support_badge ?: 'Support Hours' }}
