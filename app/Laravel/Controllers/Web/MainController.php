@@ -16,7 +16,7 @@ class MainController extends Controller
         $this->data['page_title'] = 'Home Page';
         $this->data['home'] = CMS::home();
 
-        $filter = strtolower(trim((string) $request->query('filter', 'latest')));
+        $filter = strtolower(trim((string) $request->query('filter', 'featured')));
         $filter = in_array($filter, ['latest', 'featured'], true) ? $filter : 'latest';
 
         $articles_query = Article::with('user')
