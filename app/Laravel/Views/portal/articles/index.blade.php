@@ -1,7 +1,7 @@
 @extends('portal._layouts.main')
 
 @section('content')
-    <div class="container py-4 py-md-5" style="max-width: 1040px;">
+    <div class="container-fluid py-4 py-md-5">
         <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4">
             <div>
                 <p class="text-uppercase text-primary fw-semibold small mb-1" style="letter-spacing: 0.05em;">
@@ -10,7 +10,13 @@
                 <h1 class="h3 fw-bold text-dark mb-1">Manage Your Articles</h1>
                 <p class="text-secondary mb-0">Your published articles are visible on the public website.</p>
             </div>
-            <a href="{{ route('web.articles') }}" target="_blank" class="btn btn-outline-info">Preview Website</a>
+            <a href="{{ route('portal.articles.deleted') }}" class="btn btn-warning d-inline-flex align-items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                    <path
+                        d="M0 2a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1v7.5a2.5 2.5 0 0 1-2.5 2.5h-9A2.5 2.5 0 0 1 1 12.5V5a1 1 0 0 1-1-1zm2 3v7.5A1.5 1.5 0 0 0 3.5 14h9a1.5 1.5 0 0 0 1.5-1.5V5zm13-3H1v2h14zM5 7.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5" />
+                </svg>
+                <span>Archive</span>
+            </a>
         </div>
 
         <div class="card shadow-sm border-0 mb-4">
@@ -119,7 +125,7 @@
                     </div>
                 </form>
                 <div class="card-footer bg-white text-end">
-                    <form action="" method="POST" onsubmit="return confirm('Delete this article?')">
+                    <form action="" method="POST" class="delete-form">
                         @csrf
                         @method('DELETE')
                         <input type="hidden" name="id" value="{{ $article->id }}">
@@ -219,5 +225,32 @@
                 });
             }).catch(error => console.error(error));
         });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        document.querySelectorAll('.delete-form').forEach(form => {
+                form.addEventListener('submit', function(event) {
+
+                    event.preventDefault();
+
+                    const articleName = this.dataset.name || 'this article';
+
+                    Swal.fire({
+                        title: 'Delete article?',
+                        text: `Do you want to delete "${articleName}"?`,
+                        icon: 'question',
+                        showCancelButton: true,
+                        confirmButtonColor: '#d33',
+                        cancelButtonColor: '#6c757d',
+                        confirmButtonText: 'Yes, delete'
+                    }).then((result) => {
+
+                        if (result.isConfirmed) {
+                            this.submit();
+                        }
+
+                    });
+                });
+            });
     </script>
 @endsection
