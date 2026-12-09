@@ -6,6 +6,8 @@ use App\Laravel\Requests\RequestManager;
 
 class ArticleUpdateRequest extends RequestManager
 {
+    protected $errorBag = 'updateArticle';
+
     public function rules(): array
     {
         return [

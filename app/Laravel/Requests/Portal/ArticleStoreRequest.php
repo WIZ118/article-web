@@ -6,6 +6,8 @@ use App\Laravel\Requests\RequestManager;
 
 class ArticleStoreRequest extends RequestManager
 {
+    protected $errorBag = 'createArticle';
+
     public function rules(): array
     {
         return [

@@ -29,25 +29,26 @@
                 <div class="card-body p-4">
                     <div class="mb-3">
                         <label for="new-name" class="form-label fw-semibold">Title</label>
-                        <input id="new-name" name="name" value="{{ old('name') }}" maxlength="255"
-                            class="form-control @error('name') is-invalid @enderror">
-                        @error('name')
+                        <input id="new-name" name="name" value="{{ $errors->createArticle->any() ? old('name') : '' }}" maxlength="255"
+                            class="form-control @error('name', 'createArticle') is-invalid @enderror">
+                        @error('name', 'createArticle')
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
                     </div>
                     <div class="mb-3">
                         <label for="new-description" class="form-label fw-semibold">Article content</label>
                         <textarea id="new-description" name="description" rows="5"
-                            class="form-control article-editor @error('description') is-invalid @enderror">{{ old('description') }}</textarea>
-                        @error('description')
+                            class="form-control article-editor @error('description', 'createArticle') is-invalid @enderror">{{ $errors->createArticle->any() ? old('description') : '' }}</textarea>
+                        @error('description', 'createArticle')
                             <div class="invalid-feedback d-block">{{ $message }}</div>
                         @enderror
+                        <div id="new-description-error" class="small text-danger mt-1 d-none">Article content is required.</div>
                     </div>
                     <div class="mb-3">
                         <label for="new-image" class="form-label fw-semibold">Image</label>
                         <input id="new-image" type="file" name="image" accept=".jpg,.jpeg,.png"
-                            class="form-control @error('image') is-invalid @enderror">
-                        @error('image')
+                            class="form-control @error('image', 'createArticle') is-invalid @enderror">
+                        @error('image', 'createArticle')
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
                     </div>
@@ -62,6 +63,11 @@
         </div>
 
         @forelse ($articles as $article)
+            @php
+                $failedUpdate = $errors->updateArticle->any()
+                    && filter_var(old('id'), FILTER_VALIDATE_INT) === (int) $article->id;
+                $editErrors = $failedUpdate ? $errors->updateArticle : new \Illuminate\Support\MessageBag;
+            @endphp
             <div class="card shadow-sm border-0 mb-3">
                 <form action="" method="POST" enctype="multipart/form-data">
                     @csrf
@@ -90,30 +96,31 @@
                                 <div class="mb-3">
                                     <label for="name-{{ $article->id }}" class="form-label fw-semibold">Title</label>
                                     <input id="name-{{ $article->id }}" name="name"
-                                        value="{{ old('name', $article->name) }}" maxlength="255"
-                                        class="form-control @error('name') is-invalid @enderror">
-                                    @error('name')
-                                        <div class="invalid-feedback">{{ $message }}</div>
-                                    @enderror
+                                        value="{{ $failedUpdate ? old('name') : $article->name }}" maxlength="255"
+                                        class="form-control @if ($editErrors->has('name')) is-invalid @endif">
+                                    @if ($editErrors->has('name'))
+                                        <div class=\"invalid-feedback\">{{ $editErrors->first('name') }}</div>
+                                    @endif
                                 </div>
                                 <div class="mb-3">
                                     <label for="description-{{ $article->id }}" class="form-label fw-semibold">Article
                                         content</label>
                                     <textarea id="description-{{ $article->id }}" name="description" rows="5"
-                                        class="form-control article-editor @error('description') is-invalid @enderror">{{ old('description', $article->description) }}</textarea>
-                                    @error('description')
-                                        <div class="invalid-feedback d-block">{{ $message }}</div>
-                                    @enderror
+                                        class="form-control article-editor @if ($editErrors->has('description')) is-invalid @endif">{{ $failedUpdate ? old('description') : $article->description }}</textarea>
+                                    @if ($editErrors->has('description'))
+                                        <div class=\"invalid-feedback d-block\">{{ $editErrors->first('description') }}</div>
+                                    @endif
+                                    <div id="description-{{ $article->id }}-error" class="small text-danger mt-1 d-none">Article content is required.</div>
                                 </div>
                                 <div class="mb-3">
                                     <label for="image-{{ $article->id }}" class="form-label fw-semibold">Replace image
                                         (optional)
                                     </label>
                                     <input id="image-{{ $article->id }}" type="file" name="image"
-                                        accept=".jpg,.jpeg,.png" class="form-control @error('image') is-invalid @enderror">
-                                    @error('image')
-                                        <div class="invalid-feedback">{{ $message }}</div>
-                                    @enderror
+                                        accept=".jpg,.jpeg,.png" class="form-control @if ($editErrors->has('image')) is-invalid @endif">
+                                    @if ($editErrors->has('image'))
+                                        <div class=\"invalid-feedback\">{{ $editErrors->first('image') }}</div>
+                                    @endif
                                 </div>
                                 <button type="submit" class="btn btn-primary btn-sm">Save Changes</button>
                             </div>
@@ -204,7 +211,7 @@
 
                     if (submitAttempted) {
                         const hasContent = hasArticleContent(textarea.value);
-                        feedback.classList.toggle('d-block', !hasContent);
+                        feedback.classList.toggle('d-none', hasContent);
                     }
                 };
 
@@ -215,7 +222,7 @@
 
                     if (!hasArticleContent(textarea.value)) {
                         event.preventDefault();
-                        feedback.classList.add('d-block');
+                        feedback.classList.remove('d-none');
                         editor.editing.view.focus();
                     }
                 });
