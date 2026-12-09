@@ -1,10 +1,6 @@
 @extends('backoffice._layouts.main')
 
 @section('content')
-    @php
-        $text_limits = \App\Laravel\Requests\Backoffice\UserAccountRequest::textLimits();
-    @endphp
-
     <main class="flex-fill py-4 py-md-5">
         <div class="container-fluid">
             <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4">
@@ -51,7 +47,7 @@
                                     Full Name
                                 </label>
                                 <input type="text" class="form-control @error('name') is-invalid @enderror"
-                                    id="name" name="name" maxlength="{{ $text_limits['name'] }}" placeholder="Juan Dela Cruz"
+                                    id="name" name="name" maxlength="255" placeholder="Juan Dela Cruz"
                                     value="{{ old('name', $record->name) }}">
                                 @if ($errors->first('name'))
                                     <div class="text-danger small mt-1">{{ $errors->first('name') }}</div>
@@ -63,7 +59,7 @@
                                     Email Address
                                 </label>
                                 <input type="email" class="form-control @error('email') is-invalid @enderror"
-                                    id="email" name="email" maxlength="{{ $text_limits['email'] }}" placeholder="name@example.com"
+                                    id="email" name="email" maxlength="255" placeholder="name@example.com"
                                     value="{{ old('email', $record->email) }}">
                                 @if ($errors->first('email'))
                                     <div class="text-danger small mt-1">{{ $errors->first('email') }}</div>

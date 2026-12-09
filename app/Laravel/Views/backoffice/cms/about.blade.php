@@ -1,10 +1,6 @@
 @extends('backoffice._layouts.main')
 
 @section('content')
-    @php
-        $text_limits = \App\Laravel\Requests\Backoffice\CMS\AboutRequest::textLimits();
-    @endphp
-
     <div class="container-fluid py-4 py-md-5">
         <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4">
             <div>
@@ -39,7 +35,7 @@
                             Page Title / Heading
                         </label>
                         <input type="text" class="form-control @error('title') is-invalid @enderror" id="title"
-                            name="title" maxlength="{{ $text_limits['title'] }}" placeholder="Welcome to Rtcl"
+                            name="title" maxlength="255" placeholder="Welcome to Rtcl"
                             value="{{ old('title', $record->title ?? 'Welcome to Rtcl') }}">
                         @if ($errors->first('title'))
                             <div class="text-danger small mt-1">{{ $errors->first('title') }}</div>
@@ -51,7 +47,7 @@
                             Section Label
                         </label>
                         <input type="text" class="form-control @error('section_label') is-invalid @enderror"
-                            id="section_label" name="section_label" maxlength="{{ $text_limits['section_label'] }}"
+                            id="section_label" name="section_label" maxlength="100"
                             value="{{ old('section_label', $record->section_label ?? 'Who We Are') }}">
                         @error('section_label')
                             <div class="invalid-feedback">{{ $message }}</div>
@@ -63,7 +59,7 @@
                             Page Content
                         </label>
                         <div id="editor">
-                            <textarea class="form-control editor" id="content" name="content" maxlength="{{ $text_limits['content'] }}">{{ old('content', $record->content ?? '') }}</textarea>
+                            <textarea class="form-control editor" id="content" name="content" maxlength="50000">{{ old('content', $record->content ?? '') }}</textarea>
                         </div>
                         @if ($errors->first('content'))
                             <div class="text-danger small mt-1">{{ $errors->first('content') }}</div>
@@ -76,7 +72,7 @@
                             Mission Heading
                         </label>
                         <input type="text" class="form-control @error('mission_title') is-invalid @enderror"
-                            id="mission_title" name="mission_title" maxlength="{{ $text_limits['mission_title'] }}"
+                            id="mission_title" name="mission_title" maxlength="120"
                             value="{{ old('mission_title', $record->mission_title ?? 'Our Mission') }}">
                         @error('mission_title')
                             <div class="invalid-feedback">{{ $message }}</div>
@@ -87,7 +83,7 @@
                             Mission Text
                         </label>
                         <textarea class="form-control editor @error('mission_content') is-invalid @enderror" id="mission_content"
-                            name="mission_content" maxlength="{{ $text_limits['mission_content'] }}" rows="3">{{ old('mission_content', $record->mission_content ?? 'To empower writers, editors, and administrators with an intuitive, structured workspace that makes publishing clear, reliable, and accessible to every reader.') }}</textarea>
+                            name="mission_content" maxlength="10000" rows="3">{{ old('mission_content', $record->mission_content ?? 'To empower writers, editors, and administrators with an intuitive, structured workspace that makes publishing clear, reliable, and accessible to every reader.') }}</textarea>
                         @error('mission_content')
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
@@ -97,7 +93,7 @@
                             Vision Heading
                         </label>
                         <input type="text" class="form-control @error('vision_title') is-invalid @enderror"
-                            id="vision_title" name="vision_title" maxlength="{{ $text_limits['vision_title'] }}"
+                            id="vision_title" name="vision_title" maxlength="120"
                             value="{{ old('vision_title', $record->vision_title ?? 'Our Vision') }}">
                         @error('vision_title')
                             <div class="invalid-feedback">{{ $message }}</div>
@@ -108,7 +104,7 @@
                             Vision Text
                         </label>
                         <textarea class="form-control editor @error('vision_content') is-invalid @enderror" id="vision_content"
-                            name="vision_content" maxlength="{{ $text_limits['vision_content'] }}" rows="3">{{ old('vision_content', $record->vision_content ?? 'To serve as a trusted digital hub where well-organized articles and seamless content governance foster continuous learning and informed communities.') }}</textarea>
+                            name="vision_content" maxlength="10000" rows="3">{{ old('vision_content', $record->vision_content ?? 'To serve as a trusted digital hub where well-organized articles and seamless content governance foster continuous learning and informed communities.') }}</textarea>
                         @error('vision_content')
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
@@ -119,7 +115,7 @@
                             Contact Button Label
                         </label>
                         <input type="text" class="form-control @error('contact_button_label') is-invalid @enderror"
-                            id="contact_button_label" name="contact_button_label" maxlength="{{ $text_limits['contact_button_label'] }}"
+                            id="contact_button_label" name="contact_button_label" maxlength="80"
                             value="{{ old('contact_button_label', $record->contact_button_label ?? 'Contact us') }}">
                         @error('contact_button_label')
                             <div class="invalid-feedback">{{ $message }}</div>

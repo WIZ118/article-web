@@ -1,10 +1,6 @@
 @extends('web._layouts.main')
 
 @section('content')
-    @php
-        $text_limits = \App\Laravel\Requests\Web\ContactMessageRequest::textLimits();
-    @endphp
-
     <main class="flex-fill d-flex align-items-center justify-content-center py-5">
         <div class="container" style="max-width: 980px;">
             <div class="text-center mx-auto mb-5" style="max-width: 640px;">
@@ -38,7 +34,7 @@
                                             class="form-label fw-semibold text-secondary small text-uppercase">Name</label>
                                         <input type="text"
                                             class="form-control bg-white border-secondary border-opacity-25 @error('name') is-invalid @enderror"
-                                            id="name" name="name" maxlength="{{ $text_limits['name'] }}" placeholder="Enter your name here"
+                                            id="name" name="name" maxlength="255" placeholder="Enter your name here"
                                             value="{{ old('name') }}">
                                         @error('name')
                                             <div class="invalid-feedback">{{ $message }}</div>
@@ -50,7 +46,7 @@
                                             class="form-label fw-semibold text-secondary small text-uppercase">Email</label>
                                         <input type="email"
                                             class="form-control bg-white border-secondary border-opacity-25 @error('email') is-invalid @enderror"
-                                            id="email" name="email" maxlength="{{ $text_limits['email'] }}" placeholder="Enter email here"
+                                            id="email" name="email" maxlength="255" placeholder="Enter email here"
                                             value="{{ old('email') }}">
                                         @error('email')
                                             <div class="invalid-feedback">{{ $message }}</div>
@@ -64,7 +60,7 @@
                                         (Optional)</label>
                                     <input type="text"
                                         class="form-control bg-white border-secondary border-opacity-25 @error('subject') is-invalid @enderror"
-                                        id="subject" name="subject" maxlength="{{ $text_limits['subject'] }}" placeholder="Enter subject"
+                                        id="subject" name="subject" maxlength="255" placeholder="Enter subject"
                                         value="{{ old('subject') }}">
                                     @error('subject')
                                         <div class="invalid-feedback">{{ $message }}</div>
@@ -76,7 +72,7 @@
                                         class="form-label fw-semibold text-secondary small text-uppercase">Message</label>
                                     <textarea
                                         class="form-control bg-white border-secondary border-opacity-25 @error('content') is-invalid @enderror"
-                                        id="content" name="content" maxlength="{{ $text_limits['content'] }}" rows="6"
+                                        id="content" name="content" maxlength="5000" rows="6"
                                         placeholder="Write your message here...">{{ old('content') }}</textarea>
                                     @error('content')
                                         <div class="invalid-feedback">{{ $message }}</div>

@@ -1,10 +1,6 @@
 @extends('backoffice._layouts.main')
 
 @section('content')
-    @php
-        $text_limits = \App\Laravel\Requests\Backoffice\AdminProfileRequest::textLimits();
-    @endphp
-
     <main class="flex-fill py-4 py-md-5">
         <div class="container-fluid">
             <div class="mb-4">
@@ -41,7 +37,7 @@
                             <div class="col-md-8">
                                 <div class="mb-3">
                                     <label for="name" class="form-label fw-semibold">Full Name</label>
-                                    <input type="text" class="form-control" id="name" name="name" maxlength="{{ $text_limits['name'] }}"
+                                    <input type="text" class="form-control" id="name" name="name" maxlength="255"
                                         value="{{ old('name', $record->name) }}">
                                     @if ($errors->first('name'))
                                         <small class="text-danger">{{ $errors->first('name') }}</small>
@@ -49,7 +45,7 @@
                                 </div>
                                 <div class="mb-3">
                                     <label for="email" class="form-label fw-semibold">Email Address</label>
-                                    <input type="email" class="form-control" id="email" name="email" maxlength="{{ $text_limits['email'] }}"
+                                    <input type="email" class="form-control" id="email" name="email" maxlength="255"
                                         value="{{ old('email', $record->email) }}">
                                     @if ($errors->first('email'))
                                         <small class="text-danger">{{ $errors->first('email') }}</small>
@@ -62,7 +58,7 @@
                                     <div class="col-sm-6">
                                         <label for="password" class="form-label fw-semibold">New Password</label>
                                         <input type="password" class="form-control @error('password') is-invalid @enderror"
-                                            id="password" name="password" maxlength="{{ $text_limits['password'] }}">
+                                            id="password" name="password" maxlength="255">
                                         @error('password')
                                             <small class="text-danger d-block mt-1">{{ $message }}</small>
                                         @enderror
@@ -72,7 +68,7 @@
                                             Password</label>
                                         <input type="password"
                                             class="form-control @error('password_confirmation') is-invalid @enderror"
-                                            id="password_confirmation" name="password_confirmation" maxlength="{{ $text_limits['password'] }}">
+                                            id="password_confirmation" name="password_confirmation" maxlength="255">
                                         @error('password_confirmation')
                                             <small class="text-danger d-block mt-1">{{ $message }}</small>
                                         @enderror
