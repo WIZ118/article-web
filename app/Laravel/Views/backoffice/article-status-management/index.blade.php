@@ -23,27 +23,25 @@
                     <div class="input-group input-group-sm">
                         <span class="input-group-text bg-light border-end-0 text-muted">
                             <svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
-                                <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0" />
+                                <path
+                                    d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0" />
                             </svg>
                         </span>
 
-                        <input type="text"
-                            id="articleSearch"
-                            class="form-control border-start-0 px-3"
-                            placeholder="Filter by article title or author..."
-                            aria-label="Filter articles">
+                        <input type="text" id="articleSearch" class="form-control border-start-0 px-3"
+                            placeholder="Filter by article title or author..." aria-label="Filter articles">
                     </div>
                 </div>
 
-                <div class="col-6 col-lg-3">
-                    <select class="form-select" id="articleStatusFilter">
+                <form class="col-6 col-lg-3" method="GET">
+                    <select class="form-select" name="status" onchange="this.form.submit()">
                         <option value="">All Status</option>
-                        <option value="active">Active</option>
-                        <option value="inactive">Inactive</option>
-                        <option value="featured">Featured</option>
-                        <option value="not-featured">Not Featured</option>
+                        <option value="active" @selected($active_filter === 'active')>Active</option>
+                        <option value="inactive" @selected($active_filter === 'inactive')>Inactive</option>
+                        <option value="featured" @selected($active_filter === 'featured')>Featured</option>
+                        <option value="not-featured" @selected($active_filter === 'not-featured')>Not Featured</option>
                     </select>
-                </div>
+                </form>
             </div>
         </div>
 
@@ -64,7 +62,8 @@
                         </thead>
                         <tbody>
                             @forelse ($records as $index => $record)
-                                <tr class="searchable-article" data-search="{{ strtolower($record->name . ' ' . ($record->user->name ?? 'Unknown Author')) }}">
+                                <tr class="searchable-article"
+                                    data-search="{{ strtolower($record->name . ' ' . ($record->user->name ?? 'Unknown Author')) }}">
                                     <td class="ps-4 text-muted">
                                         {{ ($records->currentPage() - 1) * $records->perPage() + $index + 1 }}
                                     </td>
@@ -152,7 +151,8 @@
             </div>
             <div class="d-xl-none p-3">
                 @forelse ($records as $record)
-                    <article class="card border shadow-none mb-3 searchable-article" data-search="{{ strtolower($record->name . ' ' . ($record->user->name ?? 'Unknown Author')) }}">>
+                    <article class="card border shadow-none mb-3 searchable-article"
+                        data-search="{{ strtolower($record->name . ' ' . ($record->user->name ?? 'Unknown Author')) }}">>
                         <div class="card-body p-3">
                             <div class="d-flex justify-content-between align-items-start gap-2">
                                 <h5 class="h6 fw-bold text-dark mb-1 text-break">{{ $record->name }}</h5>
@@ -184,7 +184,8 @@
                                 Created {{ $record->created_at ? $record->created_at->format('M d, Y h:i A') : 'N/A' }}
                             </div>
                             <div class="d-grid gap-2 mt-3">
-                                <form action="" method="POST" class="m-0 toggle-status-form" data-title="{{ $record->name }}"
+                                <form action="" method="POST" class="m-0 toggle-status-form"
+                                    data-title="{{ $record->name }}"
                                     data-action="{{ $record->status === 'active' ? 'deactivate' : 'activate' }}">
                                     @csrf
 
@@ -197,7 +198,8 @@
                                             class="btn btn-sm btn-outline-success w-100">Activate</button>
                                     @endif
                                 </form>
-                                <form action="" method="POST" class="m-0 toggle-featured-form" data-title="{{ $record->name }}"
+                                <form action="" method="POST" class="m-0 toggle-featured-form"
+                                    data-title="{{ $record->name }}"
                                     data-action="{{ $record->is_featured ? 'remove from featured' : 'mark as featured' }}">
                                     @csrf
                                     @method('PATCH')
@@ -275,7 +277,7 @@
         const articleSearch = document.getElementById('articleSearch');
 
         if (articleSearch) {
-            articleSearch.addEventListener('input', function () {
+            articleSearch.addEventListener('input', function() {
                 const query = this.value.trim().toLowerCase();
 
                 document.querySelectorAll('.searchable-article').forEach(article => {
@@ -284,6 +286,5 @@
                 });
             });
         }
-
     </script>
 @endsection

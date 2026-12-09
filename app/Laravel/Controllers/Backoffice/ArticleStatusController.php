@@ -15,9 +15,28 @@ class ArticleStatusController extends Controller
 
     public function index(PageRequest $request)
     {
-        $this->data['records'] = Article::with('user')
+        $query = Article::with('user');
+
+        $filter = $request->query('status');
+        switch ($filter) {
+            case 'active':
+            case 'inactive':
+                $query->where('status', $filter);
+                break;
+            case 'featured':
+                $query->where('is_featured', true);
+                break;
+            case 'not-featured':
+                $query->where('is_featured', false);
+                break;
+        }
+
+        $this->data['records'] = $query
             ->orderByDesc('created_at')
-            ->paginate(10);
+            ->paginate(10)
+            ->withQueryString();
+
+        $this->data['active_filter'] = $filter;
 
         return view('backoffice.article-status-management.index', $this->data);
     }
