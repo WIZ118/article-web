@@ -104,9 +104,6 @@
                                     @error('description')
                                         <div class="invalid-feedback d-block">{{ $message }}</div>
                                     @enderror
-                                    <div id="description-{{ $article->id }}-error" class="invalid-feedback">
-                                        Article content is required.
-                                    </div>
                                 </div>
                                 <div class="mb-3">
                                     <label for="image-{{ $article->id }}" class="form-label fw-semibold">Replace image
