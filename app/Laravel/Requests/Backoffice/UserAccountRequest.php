@@ -4,6 +4,7 @@ namespace App\Laravel\Requests\Backoffice;
 
 use App\Laravel\Requests\RequestManager;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\Rules\Password;
 
 class UserAccountRequest extends RequestManager
 {
@@ -18,7 +19,8 @@ class UserAccountRequest extends RequestManager
                     'required',
                     'email',
                     'max:255',
-                    Rule::unique('users', 'email')->ignore($this->route('id')),
+                    'regex:/^[^@\s]+@[^@\s]+\.com$/i',
+                    Rule::unique('users', 'email')->ignore($this->route('id'))
                 ],
             ];
         }
@@ -29,9 +31,17 @@ class UserAccountRequest extends RequestManager
                 'required',
                 'email',
                 'max:255',
+                'regex:/^[^@\s]+@[^@\s]+\.com$/i',
                 Rule::unique('users', 'email'),
             ],
-            'password' => 'required|string|min:8|confirmed',
+            'password' => [
+                'required',
+                'string',
+                Password::min(8)
+                    ->mixedCase()
+                    ->numbers()
+                    ->symbols(),
+            ],
         ];
     }
 
@@ -44,9 +54,13 @@ class UserAccountRequest extends RequestManager
             'email.email' => 'Please provide a valid email address.',
             'email.max' => 'The email address may not be greater than 255 characters.',
             'email.unique' => 'This email is already registered.',
+            'email.regex' => 'The email address must contain "@" and end with ".com".',
             'password.required' => 'Password is required.',
-            'password.min' => 'Password must be at least 8 characters long.',
-            'password.confirmed' => 'Password confirmation does not match.',
+            'password.string' => 'The password must be a valid string.',
+            'password.min' => 'The password must be at least 8 characters.',
+            'password.mixed' => 'The password must contain at least one uppercase and one lowercase letter.',
+            'password.numbers' => 'The password must contain at least one number.',
+            'password.symbols' => 'The password must contain at least one special character.',
         ];
     }
 }
