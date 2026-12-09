@@ -70,8 +70,10 @@
                                 <div class="mb-4 text-start">
                                     <label for="content"
                                         class="form-label fw-semibold text-secondary small text-uppercase">Message</label>
-                                    <textarea class="form-control bg-white border-secondary border-opacity-25 @error('content') is-invalid @enderror"
-                                        id="content" name="content" rows="3" placeholder="Write your message here...">{{ old('content') }}</textarea>
+                                    <textarea
+                                        class="form-control bg-white border-secondary border-opacity-25 @error('content') is-invalid @enderror"
+                                        id="content" name="content" rows="6"
+                                        placeholder="Write your message here...">{{ old('content') }}</textarea>
                                     @error('content')
                                         <div class="invalid-feedback">{{ $message }}</div>
                                     @enderror
@@ -94,7 +96,7 @@
                     <div class="card shadow-sm border border-secondary border-opacity-10 bg-white bg-opacity-75">
                         <div class="card-body p-4">
                             <h4 class="fw-bold text-dark mb-3">Contact Information</h4>
-                            
+
                             <div class="d-flex align-items-start gap-3 mb-3">
                                 <div class="rounded bg-primary-subtle text-primary p-2 flex-shrink-0">
                                     <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
@@ -173,11 +175,11 @@
 @section('page-scripts')
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
+        document.addEventListener('DOMContentLoaded', function () {
             const submitBtn = document.querySelector('.submit-btn');
             const form = submitBtn.closest('form');
 
-            form.addEventListener('submit', function(event) {
+            form.addEventListener('submit', function (event) {
                 event.preventDefault();
 
                 Swal.fire({
