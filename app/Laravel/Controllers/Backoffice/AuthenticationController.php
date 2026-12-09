@@ -39,7 +39,9 @@ class AuthenticationController extends Controller
             return redirect()->route('backoffice.dashboard');
         }
 
-        $is_deleted = Admin::onlyTrashed()->where('email', $credentials['email']);
+        $is_deleted = Admin::onlyTrashed()
+            ->where('email', $credentials['email'])
+            ->exists();
 
         if ($is_deleted) {
             session()->flash('notification-status', "failed");

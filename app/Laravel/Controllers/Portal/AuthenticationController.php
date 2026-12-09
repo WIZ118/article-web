@@ -39,7 +39,9 @@ class AuthenticationController extends Controller
             return redirect()->route('portal.dashboard');
         }
 
-        $is_deleted = User::onlyTrashed()->where('email', $credentials['email']);
+        $is_deleted = User::onlyTrashed()
+            ->where('email', $credentials['email'])
+            ->exists();
 
         if ($is_deleted) {
             session()->flash('notification-status', "failed");
