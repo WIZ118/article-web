@@ -2,6 +2,7 @@
 
 namespace App\Laravel\Controllers\Backoffice;
 
+use App\Laravel\Models\Admin;
 use App\Laravel\Requests\Backoffice\LoginRequest;
 use App\Laravel\Requests\PageRequest;
 
@@ -36,6 +37,14 @@ class AuthenticationController extends Controller
             session()->flash('notification-status', "success");
             session()->flash('notification-msg', "Successfully logged in. Welcome back!");
             return redirect()->route('backoffice.dashboard');
+        }
+
+        $is_deleted = Admin::onlyTrashed()->where('email', $credentials['email']);
+
+        if ($is_deleted) {
+            session()->flash('notification-status', "failed");
+            session()->flash('notification-msg', "Your account has been removed.");
+            return redirect()->back();
         }
 
         session()->flash('notification-status', "failed");

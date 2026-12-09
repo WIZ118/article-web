@@ -11,6 +11,8 @@
                 <p class="lead text-secondary fs-6 mb-0">Sign in to access the Rtcl User Portal</p>
             </div>
 
+            <div class="my-3">@include('backoffice._components.notifications')</div>
+
             <div class="card shadow-sm">
                 <form action="" method="POST">
                     @csrf

@@ -2,6 +2,7 @@
 
 namespace App\Laravel\Controllers\Portal;
 
+use App\Laravel\Models\User;
 use App\Laravel\Requests\PageRequest;
 use App\Laravel\Requests\Portal\LoginRequest;
 
@@ -36,6 +37,14 @@ class AuthenticationController extends Controller
             session()->flash('notification-status', "success");
             session()->flash('notification-msg', "Successfully logged in. Welcome back!");
             return redirect()->route('portal.dashboard');
+        }
+
+        $is_deleted = User::onlyTrashed()->where('email', $credentials['email']);
+
+        if ($is_deleted) {
+            session()->flash('notification-status', "failed");
+            session()->flash('notification-msg', "Your account has been removed.");
+            return redirect()->back();
         }
 
         session()->flash('notification-status', "failed");
