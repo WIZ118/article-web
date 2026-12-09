@@ -39,7 +39,7 @@
                             <div class="card-body d-flex flex-column p-4">
                                 <div class="d-flex align-items-center justify-content-between text-muted small mb-2">
                                     <div>
-                                        <span class="badge bg-primary-subtle text-primary">Editorial</span>
+                                        <span class="badge bg-primary-subtle text-primary">Article</span>
                                         @if (!empty($article['is_featured']))
                                             <span
                                                 class="badge bg-warning-subtle text-warning border border-warning-subtle">Featured</span>

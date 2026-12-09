@@ -116,7 +116,7 @@
                             </div>
                             <div class="mt-3">
                                 <div class="text-muted text-uppercase small fw-semibold">Message</div>
-                                <div class="text-secondary small text-break" style="white-space: pre-wrap;">
+                                <div class="text-secondary small text-break">
                                     {{ $record->content }}
                                 </div>
                             </div>

@@ -152,7 +152,7 @@
             <div class="d-xl-none p-3">
                 @forelse ($records as $record)
                     <article class="card border shadow-none mb-3 searchable-article"
-                        data-search="{{ strtolower($record->name . ' ' . ($record->user->name ?? 'Unknown Author')) }}">>
+                        data-search="{{ strtolower($record->name . ' ' . ($record->user->name ?? 'Unknown Author')) }}">
                         <div class="card-body p-3">
                             <div class="d-flex justify-content-between align-items-start gap-2">
                                 <h5 class="h6 fw-bold text-dark mb-1 text-break">{{ $record->name }}</h5>

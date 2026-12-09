@@ -68,7 +68,7 @@
                                 data-bs-toggle="dropdown" aria-expanded="false">
                                 {{ auth('user')->user()->name }}
                             </button>
-                            <ul class="dropdown-menu dropdown-menu-end">
+                            <ul class="dropdown-menu dropdown-menu-start">
                                 <li>
                                     <a class="dropdown-item" href="{{ route('portal.dashboard') }}">User Portal</a>
                                 </li>
