@@ -1,6 +1,11 @@
 @extends('portal._layouts.main')
 
 @section('content')
+    @php
+        $create_limits = \App\Laravel\Requests\Portal\ArticleStoreRequest::textLimits();
+        $update_limits = \App\Laravel\Requests\Portal\ArticleUpdateRequest::textLimits();
+    @endphp
+
     <div class="container-fluid py-4 py-md-5">
         <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4">
             <div>
@@ -29,7 +34,7 @@
                 <div class="card-body p-4">
                     <div class="mb-3">
                         <label for="new-name" class="form-label fw-semibold">Title</label>
-                        <input id="new-name" name="name" value="{{ $errors->createArticle->any() ? old('name') : '' }}" maxlength="255"
+                        <input id="new-name" name="name" value="{{ $errors->createArticle->any() ? old('name') : '' }}" maxlength="{{ $create_limits['name'] }}"
                             class="form-control @error('name', 'createArticle') is-invalid @enderror">
                         @error('name', 'createArticle')
                             <div class="invalid-feedback">{{ $message }}</div>
@@ -37,7 +42,7 @@
                     </div>
                     <div class="mb-3">
                         <label for="new-description" class="form-label fw-semibold">Article content</label>
-                        <textarea id="new-description" name="description" maxlength="10000" rows="5"
+                        <textarea id="new-description" name="description" maxlength="{{ $create_limits['description'] }}" rows="5"
                             class="form-control article-editor @error('description', 'createArticle') is-invalid @enderror">{{ $errors->createArticle->any() ? old('description') : '' }}</textarea>
                         @error('description', 'createArticle')
                             <div class="invalid-feedback d-block">{{ $message }}</div>
@@ -96,7 +101,7 @@
                                 <div class="mb-3">
                                     <label for="name-{{ $article->id }}" class="form-label fw-semibold">Title</label>
                                     <input id="name-{{ $article->id }}" name="name"
-                                        value="{{ $failedUpdate ? old('name') : $article->name }}" maxlength="255"
+                                        value="{{ $failedUpdate ? old('name') : $article->name }}" maxlength="{{ $update_limits['name'] }}"
                                         class="form-control @if ($edit_errors->has('name')) is-invalid @endif">
                                     @if ($edit_errors->has('name'))
                                         <div class="invalid-feedback">{{ $edit_errors->first('name') }}</div>
@@ -105,7 +110,7 @@
                                 <div class="mb-3">
                                     <label for="description-{{ $article->id }}" class="form-label fw-semibold">Article
                                         content</label>
-                                    <textarea id="description-{{ $article->id }}" name="description" maxlength="10000" rows="5"
+                                    <textarea id="description-{{ $article->id }}" name="description" maxlength="{{ $update_limits['description'] }}" rows="5"
                                         class="form-control article-editor @if ($edit_errors->has('description')) is-invalid @endif">{{ $failedUpdate ? old('description') : $article->description }}</textarea>
                                     @if ($edit_errors->has('description'))
                                         <div class="invalid-feedback d-block">{{ $edit_errors->first('description') }}</div>

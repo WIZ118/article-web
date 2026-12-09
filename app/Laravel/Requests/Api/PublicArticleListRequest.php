@@ -6,6 +6,8 @@ use App\Laravel\Requests\ApiRequestManager;
 
 class PublicArticleListRequest extends ApiRequestManager
 {
+    public const SEARCH_MAX_LENGTH = 255;
+
     public function validationData(): array
     {
         return array_merge(parent::validationData(), $this->query->all());
@@ -15,7 +17,7 @@ class PublicArticleListRequest extends ApiRequestManager
     {
         return [
             'filter' => 'sometimes|string|in:all,featured',
-            'search' => 'sometimes|string|max:255',
+            'search' => 'sometimes|string|max:' . self::SEARCH_MAX_LENGTH,
             'page' => 'sometimes|integer|min:1',
             'per_page' => 'sometimes|integer|min:1|max:100',
         ];
@@ -25,7 +27,7 @@ class PublicArticleListRequest extends ApiRequestManager
     {
         return [
             'filter.in' => 'Filter must be either all or featured.',
-            'search.max' => 'Search may not be greater than 255 characters.',
+            'search.max' => 'Search may not be greater than ' . self::SEARCH_MAX_LENGTH . ' characters.',
             'page.integer' => 'Page must be a positive whole number.',
             'page.min' => 'Page must be at least 1.',
             'per_page.integer' => 'Items per page must be a whole number.',

@@ -5,6 +5,7 @@ namespace App\Laravel\Controllers\Web;
 use App\Laravel\Models\Article;
 use App\Laravel\Models\CMS;
 use App\Laravel\Models\ContactMessage;
+use App\Laravel\Requests\Api\PublicArticleListRequest;
 use App\Laravel\Requests\PageRequest;
 use App\Laravel\Requests\Web\ContactMessageRequest;
 use Illuminate\Support\Facades\DB;
@@ -89,7 +90,7 @@ class MainController extends Controller
     {
         $this->data['page_title'] = 'Articles Page';
 
-        $search = mb_substr(trim((string) $request->query('search', '')), 0, 255);
+        $search = mb_substr(trim((string) $request->query('search', '')), 0, PublicArticleListRequest::SEARCH_MAX_LENGTH);
         $filter = strtolower(trim((string) $request->query('filter', 'all')));
         $filter = in_array($filter, ['all', 'featured', 'recent'], true) ? $filter : 'all';
 

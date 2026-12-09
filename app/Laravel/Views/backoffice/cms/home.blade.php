@@ -1,6 +1,10 @@
 @extends('backoffice._layouts.main')
 
 @section('content')
+    @php
+        $text_limits = \App\Laravel\Requests\Backoffice\CMS\HomeRequest::textLimits();
+    @endphp
+
     <div class="container-fluid py-4 py-md-5">
         <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4">
             <div>
@@ -35,7 +39,7 @@
                             Page Title / Heading
                         </label>
                         <input type="text" class="form-control @error('title') is-invalid @enderror" id="title"
-                            name="title" maxlength="255" placeholder="Welcome to Rtcl"
+                            name="title" maxlength="{{ $text_limits['title'] }}" placeholder="Welcome to Rtcl"
                             value="{{ old('title', $record->title ?? 'Welcome to Rtcl') }}">
                         @if ($errors->first('title'))
                             <div class="text-danger small mt-1">{{ $errors->first('title') }}</div>
@@ -48,7 +52,7 @@
                                 Badge Text
                             </label>
                             <input type="text" class="form-control @error('badge_text') is-invalid @enderror"
-                                id="badge_text" name="badge_text" maxlength="100"
+                                id="badge_text" name="badge_text" maxlength="{{ $text_limits['badge_text'] }}"
                                 value="{{ old('badge_text', $record->badge_text ?? 'Editorial & Knowledge Hub') }}">
                             @error('badge_text')
                                 <div class="invalid-feedback">{{ $message }}</div>
@@ -60,7 +64,7 @@
                                 Primary Button Label
                             </label>
                             <input type="text" class="form-control @error('primary_button_label') is-invalid @enderror"
-                                id="primary_button_label" name="primary_button_label" maxlength="80"
+                                id="primary_button_label" name="primary_button_label" maxlength="{{ $text_limits['primary_button_label'] }}"
                                 value="{{ old('primary_button_label', $record->primary_button_label ?? 'Go to Articles') }}">
                             @error('primary_button_label')
                                 <div class="invalid-feedback">{{ $message }}</div>
@@ -72,7 +76,7 @@
                                 Secondary Button Label
                             </label>
                             <input type="text" class="form-control @error('secondary_button_label') is-invalid @enderror"
-                                id="secondary_button_label" name="secondary_button_label" maxlength="80"
+                                id="secondary_button_label" name="secondary_button_label" maxlength="{{ $text_limits['secondary_button_label'] }}"
                                 value="{{ old('secondary_button_label', $record->secondary_button_label ?? 'Learn More') }}">
                             @error('secondary_button_label')
                                 <div class="invalid-feedback">{{ $message }}</div>
@@ -87,7 +91,7 @@
                                 Section Label
                             </label>
                             <input type="text" class="form-control @error('featured_label') is-invalid @enderror"
-                                id="featured_label" name="featured_label" maxlength="80"
+                                id="featured_label" name="featured_label" maxlength="{{ $text_limits['featured_label'] }}"
                                 value="{{ old('featured_label', $record->featured_label ?? 'Featured') }}">
                             @error('featured_label')
                                 <div class="invalid-feedback">{{ $message }}</div>
@@ -98,7 +102,7 @@
                                 Section Heading
                             </label>
                             <input type="text" class="form-control @error('featured_title') is-invalid @enderror"
-                                id="featured_title" name="featured_title" maxlength="120"
+                                id="featured_title" name="featured_title" maxlength="{{ $text_limits['featured_title'] }}"
                                 value="{{ old('featured_title', $record->featured_title ?? 'Latest Articles') }}">
                             @error('featured_title')
                                 <div class="invalid-feedback">{{ $message }}</div>
@@ -110,7 +114,7 @@
                                 Articles Link Label
                             </label>
                             <input type="text" class="form-control @error('featured_link_label') is-invalid @enderror"
-                                id="featured_link_label" name="featured_link_label" maxlength="100"
+                                id="featured_link_label" name="featured_link_label" maxlength="{{ $text_limits['featured_link_label'] }}"
                                 value="{{ old('featured_link_label', $record->featured_link_label ?? 'View all articles') }}">
                             @error('featured_link_label')
                                 <div class="invalid-feedback">{{ $message }}</div>
@@ -123,7 +127,7 @@
                             Page Content
                         </label>
                         <div id="editor">
-                            <textarea class="form-control editor" id="content" name="content" maxlength="50000">{{ old('content', $record->content ?? '') }}</textarea>
+                            <textarea class="form-control editor" id="content" name="content" maxlength="{{ $text_limits['content'] }}">{{ old('content', $record->content ?? '') }}</textarea>
                         </div>
                         @if ($errors->first('content'))
                             <div class="text-danger small mt-1">{{ $errors->first('content') }}</div>

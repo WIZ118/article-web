@@ -1,3 +1,7 @@
+@php
+    $search_max_length = \App\Laravel\Requests\Api\PublicArticleListRequest::SEARCH_MAX_LENGTH;
+@endphp
+
 <nav class="navbar navbar-expand-lg bg-body-tertiary border-bottom">
     <div class="container-fluid position-relative">
 
@@ -56,7 +60,7 @@
                 @if (request()->routeIs('web.articles'))
                     <form action="" class="d-flex mb-0" role="search" method="GET">
                         <input class="form-control form-control-sm me-2" style="min-width: 170px;" type="search"
-                            name="search" maxlength="255" value="{{ mb_substr((string) request('search'), 0, 255) }}" placeholder="Search" aria-label="Search" />
+                            name="search" maxlength="{{ $search_max_length }}" value="{{ mb_substr((string) request('search'), 0, $search_max_length) }}" placeholder="Search" aria-label="Search" />
                         <button class="btn btn-outline-success btn-sm" type="submit">Search</button>
                     </form>
                 @endif

@@ -1,6 +1,10 @@
 @extends('backoffice._layouts.main')
 
 @section('content')
+    @php
+        $text_limits = \App\Laravel\Requests\Backoffice\UserAccountRequest::textLimits();
+    @endphp
+
     <main class="flex-fill py-4 py-md-5">
         <div class="container-fluid">
             <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4">
@@ -33,7 +37,7 @@
                                     Full Name
                                 </label>
                                 <input type="text" class="form-control @error('name') is-invalid @enderror"
-                                    id="name" name="name" maxlength="255" value="{{ old('name') }}" placeholder="Enter full name">
+                                    id="name" name="name" maxlength="{{ $text_limits['name'] }}" value="{{ old('name') }}" placeholder="Enter full name">
                                 @if ($errors->first('name'))
                                     <div class="text-danger small mt-1">{{ $errors->first('name') }}</div>
                                 @endif
@@ -44,7 +48,7 @@
                                     Email Address
                                 </label>
                                 <input type="email" class="form-control @error('email') is-invalid @enderror"
-                                    id="email" name="email" maxlength="255" value="{{ old('email') }}"
+                                    id="email" name="email" maxlength="{{ $text_limits['email'] }}" value="{{ old('email') }}"
                                     placeholder="name@example.com">
                                 @if ($errors->first('email'))
                                     <div class="text-danger small mt-1">{{ $errors->first('email') }}</div>
@@ -56,7 +60,7 @@
                                     Password
                                 </label>
                                 <input type="password" class="form-control @error('password') is-invalid @enderror"
-                                    id="password" name="password" maxlength="255" placeholder="Create a password (min. 8 characters)">
+                                    id="password" name="password" maxlength="{{ $text_limits['password'] }}" placeholder="Create a password (min. 8 characters)">
                                 @if ($errors->first('password'))
                                     <div class="text-danger small mt-1">{{ $errors->first('password') }}</div>
                                 @endif
@@ -69,7 +73,7 @@
                                 </label>
                                 <input type="password"
                                     class="form-control @error('password_confirmation') is-invalid @enderror"
-                                    id="password_confirmation" name="password_confirmation" maxlength="255" placeholder="Re-enter password">
+                                    id="password_confirmation" name="password_confirmation" maxlength="{{ $text_limits['password'] }}" placeholder="Re-enter password">
                                 @if ($errors->first('password_confirmation'))
                                     <div class="text-danger small mt-1">{{ $errors->first('password_confirmation') }}</div>
                                 @endif

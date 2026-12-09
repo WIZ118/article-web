@@ -1,6 +1,10 @@
 @extends('backoffice._layouts.main')
 
 @section('content')
+    @php
+        $text_limits = \App\Laravel\Requests\Backoffice\CMS\ContactRequest::textLimits();
+    @endphp
+
     <div class="container-fluid py-4 py-md-5">
         <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4">
             <div>
@@ -35,7 +39,7 @@
                             Page Title / Heading
                         </label>
                         <input type="text" class="form-control @error('title') is-invalid @enderror" id="title"
-                            name="title" maxlength="255" placeholder="Welcome to Rtcl"
+                            name="title" maxlength="{{ $text_limits['title'] }}" placeholder="Welcome to Rtcl"
                             value="{{ old('title', $record->title ?? 'Welcome to Rtcl') }}">
                         @if ($errors->first('title'))
                             <div class="text-danger small mt-1">{{ $errors->first('title') }}</div>
@@ -47,7 +51,7 @@
                             Page Content
                         </label>
                         <div id="editor">
-                            <textarea class="form-control editor" id="content" name="content" maxlength="50000">{{ old('content', $record->content ?? '') }}</textarea>
+                            <textarea class="form-control editor" id="content" name="content" maxlength="{{ $text_limits['content'] }}">{{ old('content', $record->content ?? '') }}</textarea>
                         </div>
                         @if ($errors->first('content'))
                             <div class="text-danger small mt-1">{{ $errors->first('content') }}</div>
@@ -60,7 +64,7 @@
                             Section Label
                         </label>
                         <input type="text" class="form-control @error('section_label') is-invalid @enderror"
-                            id="section_label" name="section_label" maxlength="100"
+                            id="section_label" name="section_label" maxlength="{{ $text_limits['section_label'] }}"
                             value="{{ old('section_label', $record->section_label ?? 'Get In Touch') }}">
                         @error('section_label')
                             <div class="invalid-feedback">{{ $message }}</div>
@@ -72,7 +76,7 @@
                                 Contact Email
                             </label>
                             <input type="email" class="form-control @error('email') is-invalid @enderror" id="email"
-                                name="email" maxlength="255" value="{{ old('email', $record->email ?? 'contact@rtcl.example.com') }}">
+                                name="email" maxlength="{{ $text_limits['email'] }}" value="{{ old('email', $record->email ?? 'contact@rtcl.example.com') }}">
                             @error('email')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
@@ -82,7 +86,7 @@
                                 Phone Number
                             </label>
                             <input type="text" class="form-control @error('phone') is-invalid @enderror" id="phone"
-                                name="phone" maxlength="50" value="{{ old('phone', $record->phone ?? '+63 900 000 0000') }}">
+                                name="phone" maxlength="{{ $text_limits['phone'] }}" value="{{ old('phone', $record->phone ?? '+63 900 000 0000') }}">
                             @error('phone')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
@@ -93,7 +97,7 @@
                             Office Location
                         </label>
                         <input type="text" class="form-control @error('office') is-invalid @enderror" id="office"
-                            name="office" maxlength="255" value="{{ old('office', $record->office ?? 'Olongapo City') }}">
+                            name="office" maxlength="{{ $text_limits['office'] }}" value="{{ old('office', $record->office ?? 'Olongapo City') }}">
                         @error('office')
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
@@ -106,7 +110,7 @@
                                 Support Label
                             </label>
                             <input type="text" class="form-control @error('support_badge') is-invalid @enderror"
-                                id="support_badge" name="support_badge" maxlength="100"
+                                id="support_badge" name="support_badge" maxlength="{{ $text_limits['support_badge'] }}"
                                 value="{{ old('support_badge', $record->support_badge ?? 'Support Hours') }}">
                             @error('support_badge')
                                 <div class="invalid-feedback">{{ $message }}</div>
@@ -117,7 +121,7 @@
                                 Support Hours Heading
                             </label>
                             <input type="text" class="form-control @error('support_title') is-invalid @enderror"
-                                id="support_title" name="support_title" maxlength="120"
+                                id="support_title" name="support_title" maxlength="{{ $text_limits['support_title'] }}"
                                 value="{{ old('support_title', $record->support_title ?? 'Monday to Friday') }}">
                             @error('support_title')
                                 <div class="invalid-feedback">{{ $message }}</div>
@@ -129,7 +133,7 @@
                             Support Hours Details
                         </label>
                         <textarea class="form-control editor @error('support_content') is-invalid @enderror" id="support_content"
-                            name="support_content" maxlength="5000" rows="3">{{ old('support_content', $record->support_content ?? '8:00 AM to 5:00 PM (PHT). Inquiries submitted outside office hours are answered the next business day.') }}</textarea>
+                            name="support_content" maxlength="{{ $text_limits['support_content'] }}" rows="3">{{ old('support_content', $record->support_content ?? '8:00 AM to 5:00 PM (PHT). Inquiries submitted outside office hours are answered the next business day.') }}</textarea>
                         @error('support_content')
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
