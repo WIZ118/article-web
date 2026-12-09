@@ -152,7 +152,7 @@ class MainController extends Controller
 
         return [
             'id' => $article->id,
-            'route_id' => 'user-' . $article->id,
+            'route_id' => $article->id,
             'title' => $article->name ?: 'Untitled article',
             'summary' => trim(strip_tags($description)),
             'content' => $description,

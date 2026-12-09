@@ -40,7 +40,7 @@ class MainController extends Controller
                     'title' => $article->name ?: 'Untitled article',
                     'image' => $image,
                     'uploaded_at' => $article->updated_at?->format('M j, Y') ?? '',
-                    'url' => route('web.article', 'user-' . $article->id),
+                    'url' => route('web.article', $article->id),
                     'status' => $article->status ?? 'active',
                     'is_featured' => (bool) $article->is_featured,
                 ];
