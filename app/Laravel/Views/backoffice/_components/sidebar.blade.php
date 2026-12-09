@@ -21,7 +21,7 @@
         <div class="collapse navbar-collapse flex-md-column align-items-md-stretch w-100 mt-3 mt-md-0"
             id="portal-sidebar-menu">
 
-            <div class="d-flex flex-column flex-grow-1 w-100">
+            <div class="d-flex flex-column flex-grow-1 gap-3 w-100">
                 <ul class="nav nav-pills flex-column gap-1 w-100 flex-grow-1">
                     <li class="nav-item">
                         <a href="{{ route('backoffice.dashboard') }}" title="Dashboard"
@@ -177,7 +177,7 @@
 
                 {{-- <hr class="text-secondary opacity-25 w-100 my-3"> --}}
 
-                <div class="sidebar-account-section mt-auto pt-3 border-top">
+                <div class="sidebar-account-section mt-auto py-3 border-top">
                     @php
                         $admin = auth('admin')->user();
                         $adminName = $admin->name ?? 'Administrator';
