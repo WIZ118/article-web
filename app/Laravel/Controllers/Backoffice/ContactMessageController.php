@@ -19,6 +19,26 @@ class ContactMessageController extends Controller
         return view('backoffice.contact-messages.index', $this->data);
     }
 
+    public function archive(PageRequest $request)
+    {
+        $this->data['records'] = ContactMessage::onlyTrashed()
+            ->orderByDesc('deleted_at')
+            ->paginate(10);
+
+        return view('backoffice.contact-messages.archive', $this->data);
+    }
+
+    public function restore(PageRequest $request)
+    {
+        $id = $request->input('id');
+        $message = ContactMessage::onlyTrashed()->findOrFail($id);
+        $message->restore();
+
+        session()->flash('notification-status', "success");
+        session()->flash('notification-msg', "Contact message successfully restored.");
+        return redirect()->route('backoffice.contact_messages.archive');
+    }
+
     public function delete(PageRequest $request)
     {
         $id = $request->input('id');

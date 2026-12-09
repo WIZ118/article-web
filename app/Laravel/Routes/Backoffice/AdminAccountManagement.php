@@ -10,5 +10,6 @@ Route::group(['prefix' => 'admin-account-management', 'as' => 'admin_account_man
     Route::post('edit/{id}', ['uses' => 'AdminAccountManagementController@update']);
     Route::get('show/{id}', ['as' => 'show', 'uses' => 'AdminAccountManagementController@show']);
     Route::delete('/', ['uses' => 'AdminAccountManagementController@delete']);
-    Route::patch('/', ['uses' => 'AdminAccountManagementController@restore']);
+    Route::get('archive', ['as' => 'archive', 'uses' => 'AdminAccountManagementController@archive']);
+    Route::post('archive', ['uses' => 'AdminAccountManagementController@restore']);
 });

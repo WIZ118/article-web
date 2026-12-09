@@ -10,5 +10,6 @@ Route::group(['prefix' => 'user-account-management', 'as' => 'user_account_manag
     Route::post('edit/{id}', ['uses' => 'UserAccountManagementController@update']);
     Route::get('show/{id}', ['as' => 'show', 'uses' => 'UserAccountManagementController@show']);
     Route::delete('/', ['uses' => 'UserAccountManagementController@delete']);
-    Route::patch('/', ['uses' => 'UserAccountManagementController@restore']);
+    Route::get('archive', ['as' => 'archive', 'uses' => 'UserAccountManagementController@archive']);
+    Route::post('archive', ['uses' => 'UserAccountManagementController@restore']);
 });
