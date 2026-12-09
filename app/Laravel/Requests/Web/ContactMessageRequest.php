@@ -10,7 +10,7 @@ class ContactMessageRequest extends RequestManager
     {
         return [
             'name' => 'required|string|max:255',
-            'email' => 'required|email|max:255',
+            'email' => 'required|email|max:255|regex:/^[^@\s]+@[^@\s]+\.com$/i',
             'subject' => 'nullable|string|max:255',
             'content' => 'required|string|min:5|max:5000',
         ];
@@ -23,6 +23,7 @@ class ContactMessageRequest extends RequestManager
             'name.max' => 'Your name may not be greater than 255 characters.',
             'email.required' => 'Your email address is required.',
             'email.email' => 'Please provide a valid email address.',
+            'email.regex' => 'The email address must contain "@" and end with ".com".',
             'email.max' => 'The email address may not be greater than 255 characters.',
             'subject.max' => 'The subject may not be greater than 255 characters.',
             'content.required' => 'Please enter your message.',

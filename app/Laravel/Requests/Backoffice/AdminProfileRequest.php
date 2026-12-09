@@ -4,6 +4,7 @@ namespace App\Laravel\Requests\Backoffice;
 
 use App\Laravel\Requests\RequestManager;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\Rules\Password;
 
 class AdminProfileRequest extends RequestManager
 {
@@ -15,9 +16,18 @@ class AdminProfileRequest extends RequestManager
                 'required',
                 'email',
                 'max:255',
-                Rule::unique('admin', 'email')->ignore(auth('admin')->id()),
+                'regex:/^[^@\s]+@[^@\s]+\.com$/i',
+                Rule::unique('admin', 'email')->ignore($this->route('id')),
             ],
-            'password' => 'nullable|string|min:8|confirmed',
+            'password' => [
+                'required',
+                'string',
+                'confirmed',
+                Password::min(8)
+                    ->mixedCase()
+                    ->numbers()
+                    ->symbols(),
+            ],
             'profile_photo' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
         ];
     }
@@ -31,7 +41,13 @@ class AdminProfileRequest extends RequestManager
             'email.email' => 'Please provide a valid email address.',
             'email.max' => 'The email address may not be greater than 255 characters.',
             'email.unique' => 'This email is already registered.',
-            'password.min' => 'Password must be at least 8 characters long.',
+            'email.regex' => 'The email address must contain "@" and end with ".com".',
+            'password.required' => 'Password is required.',
+            'password.string' => 'The password must be a valid string.',
+            'password.min' => 'The password must be at least 8 characters.',
+            'password.mixed' => 'The password must contain at least one uppercase and one lowercase letter.',
+            'password.numbers' => 'The password must contain at least one number.',
+            'password.symbols' => 'The password must contain at least one special character.',
             'password.confirmed' => 'Password confirmation does not match.',
             'profile_photo.image' => 'The profile picture must be an image.',
             'profile_photo.mimes' => 'Use a JPG, PNG, or WebP image.',

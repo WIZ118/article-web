@@ -10,7 +10,7 @@ class ContactMessageRequest extends ApiRequestManager
     {
         return [
             'name' => 'required|string|max:255',
-            'email' => 'required|email|max:255',
+            'email' => 'required|email|max:255|regex:/^[^@\s]+@[^@\s]+\.com$/i',
             'subject' => 'nullable|string|max:255',
             'content' => 'required|string|min:5|max:5000',
         ];
@@ -22,6 +22,7 @@ class ContactMessageRequest extends ApiRequestManager
             'name.required' => 'Your name is required.',
             'email.required' => 'Your email address is required.',
             'email.email' => 'Please provide a valid email address.',
+            'email.regex' => 'The email address must contain "@" and end with ".com".',
             'content.required' => 'Please enter your message.',
             'content.min' => 'Your message must be at least 5 characters long.',
         ];
