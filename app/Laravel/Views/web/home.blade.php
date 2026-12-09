@@ -49,15 +49,15 @@
 
             <div class="d-flex justify-content-end mt-3">
                 <div class="btn-group btn-group-sm" role="group" aria-label="Filter home page articles">
-                    <a href="{{ route('web.home', ['filter' => 'latest']) }}"
-                        class="btn {{ $article_filter === 'latest' ? 'btn-primary' : 'btn-outline-primary' }}"
-                        data-home-article-filter="latest" @if ($article_filter === 'latest') aria-current="true" @endif>
-                        Latest
-                    </a>
                     <a href="{{ route('web.home', ['filter' => 'featured']) }}"
                         class="btn {{ $article_filter === 'featured' ? 'btn-primary' : 'btn-outline-primary' }}"
                         data-home-article-filter="featured" @if ($article_filter === 'featured') aria-current="true" @endif>
                         Featured
+                    </a>
+                    <a href="{{ route('web.home', ['filter' => 'latest']) }}"
+                        class="btn {{ $article_filter === 'latest' ? 'btn-primary' : 'btn-outline-primary' }}"
+                        data-home-article-filter="latest" @if ($article_filter === 'latest') aria-current="true" @endif>
+                        Latest
                     </a>
                 </div>
             </div>
