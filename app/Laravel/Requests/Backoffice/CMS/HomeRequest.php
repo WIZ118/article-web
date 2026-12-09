@@ -10,7 +10,7 @@ class HomeRequest extends RequestManager
     {
         return [
             'title' => 'required|string|max:255',
-            'content' => 'required|string',
+            'content' => 'required|string|max:50000',
             'badge_text' => 'nullable|string|max:100',
             'primary_button_label' => 'nullable|string|max:80',
             'secondary_button_label' => 'nullable|string|max:80',

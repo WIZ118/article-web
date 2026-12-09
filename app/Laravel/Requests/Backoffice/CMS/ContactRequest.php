@@ -10,7 +10,7 @@ class ContactRequest extends RequestManager
     {
         return [
             'title' => 'required|string|max:255',
-            'content' => 'required|string',
+            'content' => 'required|string|max:50000',
             'section_label' => 'nullable|string|max:100',
             'email' => 'nullable|email|max:255',
             'phone' => 'nullable|string|max:50',

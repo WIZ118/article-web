@@ -22,6 +22,7 @@ class UserAccountUpdateRequest extends RequestManager
             'password' => [
                 'nullable',
                 'string',
+                'max:255',
                 'confirmed',
                 Password::min(8)->mixedCase()->numbers()->symbols(),
             ],

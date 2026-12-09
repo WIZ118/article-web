@@ -14,6 +14,7 @@ class LoginRequest extends RequestManager
             'password' => [
                 'required',
                 'string',
+                'max:255',
             ],
         ];
     }

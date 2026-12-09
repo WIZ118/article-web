@@ -27,6 +27,7 @@ class AdminAccountRequest extends ApiRequestManager
                     'sometimes',
                     'required',
                     'string',
+                    'max:255',
                     'confirmed',
                     Password::min(8)->mixedCase()->numbers()->symbols(),
                 ],
@@ -45,6 +46,7 @@ class AdminAccountRequest extends ApiRequestManager
             'password' => [
                 'required',
                 'string',
+                'max:255',
                 'confirmed',
                 Password::min(8)->mixedCase()->numbers()->symbols(),
             ],

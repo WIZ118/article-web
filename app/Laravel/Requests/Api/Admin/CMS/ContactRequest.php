@@ -8,7 +8,7 @@ class ContactRequest extends PageRequest
     {
         return [
             'title' => $this->content_rule('string|max:255'),
-            'content' => $this->content_rule('string'),
+            'content' => $this->content_rule('string|max:50000'),
             'section_label' => 'sometimes|nullable|string|max:100',
             'email' => 'sometimes|nullable|email|max:255|regex:/^[^@\s]+@[^@\s]+\.com$/i',
             'phone' => 'sometimes|nullable|string|max:50',

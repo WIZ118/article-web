@@ -12,7 +12,7 @@ class ArticleStoreRequest extends RequestManager
     {
         return [
             'name' => "required|string|between:2,255|regex:/^[A-Za-z0-9'-. \s]+$/",
-            'description' => 'required|string|min:2',
+            'description' => 'required|string|min:2|max:10000',
             'image' => 'required|mimes:jpeg,jpg,png|max:5000',
         ];
     }

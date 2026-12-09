@@ -14,6 +14,7 @@ class LoginRequest extends ApiRequestManager
             'password' => [
                 'required',
                 'string',
+                'max:255',
                 Password::min(8)
                     ->mixedCase()
                     ->numbers()

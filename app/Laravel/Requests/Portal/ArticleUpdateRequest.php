@@ -13,7 +13,7 @@ class ArticleUpdateRequest extends RequestManager
         return [
             'id' => 'required|integer|min:1',
             'name' => "required|string|between:2,255|regex:/^[A-Za-z0-9'-. \s]+$/",
-            'description' => 'required|string|min:2',
+            'description' => 'required|string|min:2|max:10000',
             'image' => 'nullable|mimes:jpeg,jpg,png|max:5000',
         ];
     }
