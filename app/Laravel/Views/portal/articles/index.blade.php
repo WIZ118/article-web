@@ -42,7 +42,6 @@
                         @error('description')
                             <div class="invalid-feedback d-block">{{ $message }}</div>
                         @enderror
-                        <div id="new-description-error" class="invalid-feedback">Article content is .</div>
                     </div>
                     <div class="mb-3">
                         <label for="new-image" class="form-label fw-semibold">Image</label>
