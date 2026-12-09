@@ -39,12 +39,6 @@
                         <div class="d-grid mb-4">
                             <button type="submit" class="btn btn-primary btn-lg">Sign In</button>
                         </div>
-
-                        <div class="card-footer bg-white text-center py-3">
-                            <small class="text-body-secondary">
-                                Administrator accounts are created by an existing administrator.
-                            </small>
-                        </div>
                 </form>
             </div>
         </div>

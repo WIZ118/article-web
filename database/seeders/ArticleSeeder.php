@@ -23,7 +23,7 @@ class ArticleSeeder extends Seeder
                 'name' => fake()->sentence(2),
                 'description' => fake()->paragraphs(2, true),
                 'status' => 'active',
-                'is_featured' => false,
+                'is_featured' => fake()->boolean(),
             ])->save();
         }
     }
